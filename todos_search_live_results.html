@@ -1,0 +1,356 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TODOS — Global Search</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#e2e2e2",
+            "on-secondary-fixed": "#1a1c1c",
+            "tertiary-fixed-dim": "#cec5c1",
+            "tertiary": "#ffffff",
+            "secondary": "#c7c6c6",
+            "text-primary": "#F5F5F5",
+            "border": "#262626",
+            "border-subtle": "#303030",
+            "primary-fixed": "#e2e2e2",
+            "surface": "#191919",
+            "on-surface-variant": "#c4c7c8",
+            "on-secondary": "#2f3131",
+            "on-primary-container": "#636565",
+            "on-surface": "#e5e2e1",
+            "surface-dim": "#131313",
+            "inverse-surface": "#e5e2e1",
+            "surface-container": "#201f1f",
+            "outline": "#8e9192",
+            "surface-container-lowest": "#0e0e0e",
+            "on-primary-fixed-variant": "#454747",
+            "tertiary-container": "#eae1dd",
+            "background-main": "#090909",
+            "on-tertiary-fixed": "#1f1b19",
+            "error-container": "#93000a",
+            "on-error": "#690005",
+            "surface-tint": "#c6c6c7",
+            "on-secondary-fixed-variant": "#464747",
+            "surface-container-low": "#1c1b1b",
+            "on-secondary-container": "#b8b8b8",
+            "on-tertiary": "#342f2d",
+            "on-primary": "#2f3131",
+            "inverse-primary": "#5d5f5f",
+            "surface-container-highest": "#353534",
+            "on-error-container": "#ffdad6",
+            "secondary-fixed-dim": "#c7c6c6",
+            "on-background": "#e5e2e1",
+            "primary-fixed-dim": "#c6c6c7",
+            "surface-variant": "#353534",
+            "primary": "#ffffff",
+            "surface-bright": "#3a3939",
+            "text-secondary": "#A0A0A0",
+            "secondary-container": "#484949",
+            "error": "#ffb4ab",
+            "surface-elevated": "#222222",
+            "background": "#131313",
+            "on-primary-fixed": "#1a1c1c",
+            "on-tertiary-container": "#696360",
+            "surface-container-high": "#2a2a2a",
+            "outline-variant": "#444748",
+            "tertiary-fixed": "#eae1dd",
+            "text-muted": "#8e8e8e",
+            "secondary-fixed": "#e3e2e2",
+            "background-secondary": "#111111",
+            "inverse-on-surface": "#313030",
+            "on-tertiary-fixed-variant": "#4b4643"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Manrope"],
+            "label-md": ["Manrope"],
+            "title-lg": ["Manrope"],
+            "title-sm": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "title-md": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "body-sm": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "body-md": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "headline-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-background-main text-text-primary antialiased selection:bg-surface-elevated selection:text-text-primary">
+<div class="max-w-md mx-auto min-h-[884px] flex flex-col bg-background-main" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Top Search Header -->
+<header class="sticky top-0 z-30 bg-background-main/95 backdrop-blur-md border-b border-border-subtle">
+<div class="flex items-center gap-2 px-4 pt-3 pb-2.5">
+<button aria-label="Go back" class="p-2 -ml-2 rounded-xl text-text-secondary hover:bg-surface hover:text-text-primary active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[22px] leading-none block" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex-1 flex items-center bg-surface border border-border-subtle rounded-xl px-3 h-11 focus-within:border-text-muted transition-colors">
+<input aria-label="Search query" class="w-full bg-transparent border-0 p-0 font-body-lg text-body-lg text-text-primary placeholder:text-text-muted focus:ring-0 focus:outline-none" id="search-input" placeholder="Search tasks, projects, labels..." type="text" value="API">
+<button aria-label="Clear search" class="ml-2 p-1 rounded-lg text-text-secondary hover:bg-surface-elevated hover:text-text-primary active:scale-95 transition-all duration-150" id="clear-search" type="button">
+<span class="material-symbols-outlined text-[18px] leading-none block" data-icon="close">close</span>
+</button>
+</div>
+<button aria-label="Filter results" class="p-2 -mr-2 rounded-xl text-text-secondary hover:bg-surface hover:text-text-primary active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[22px] leading-none block" data-icon="tune">tune</span>
+</button>
+</div>
+<!-- Horizontal Filter Pills -->
+<div aria-label="Search filters" class="flex items-center gap-2 px-5 pb-3 overflow-x-auto no-scrollbar" role="tablist">
+<button class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-text-primary text-background-main transition-all duration-150 active:scale-95" data-filter="all" type="button">
+          All
+        </button>
+<button class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-background-secondary text-text-secondary border border-border-subtle hover:text-text-primary hover:bg-surface transition-all duration-150 active:scale-95" data-filter="active" type="button">
+          Active
+        </button>
+<button class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-background-secondary text-text-secondary border border-border-subtle hover:text-text-primary hover:bg-surface transition-all duration-150 active:scale-95" data-filter="completed" type="button">
+          Completed
+        </button>
+<button class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-background-secondary text-text-secondary border border-border-subtle hover:text-text-primary hover:bg-surface transition-all duration-150 active:scale-95" data-filter="projects" type="button">
+          Projects
+        </button>
+<button class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-background-secondary text-text-secondary border border-border-subtle hover:text-text-primary hover:bg-surface transition-all duration-150 active:scale-95" data-filter="labels" type="button">
+          Labels
+        </button>
+</div>
+</header>
+<!-- Live Search Results -->
+<main class="flex-1 px-5 pb-12 divide-y divide-border-subtle">
+<!-- 1) TASKS · 3 -->
+<section class="py-5" data-section="tasks">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-label-sm text-label-sm text-text-muted tracking-wider">TASKS · 3</h2>
+</div>
+<div class="divide-y divide-border-subtle">
+<!-- Task 1 -->
+<div class="task-row min-h-[60px] py-3.5 flex items-start gap-3.5 group" data-status="active">
+<button aria-checked="false" class="task-checkbox mt-0.5 w-5 h-5 rounded-lg border border-text-muted flex items-center justify-center shrink-0 hover:border-text-primary transition-colors" role="checkbox" type="button">
+<span class="material-symbols-outlined text-[14px] text-background-main hidden" data-icon="check">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<p class="task-title font-body-md text-body-md text-text-primary leading-snug">
+                Audit <mark class="bg-surface-elevated text-text-primary px-1 py-0.5 rounded font-semibold">API</mark> latency metrics
+              </p>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">
+                Tomorrow, 10:00 AM · Medium · Core Platform
+              </p>
+</div>
+</div>
+<!-- Task 2 -->
+<div class="task-row min-h-[60px] py-3.5 flex items-start gap-3.5 group" data-status="active">
+<button aria-checked="false" class="task-checkbox mt-0.5 w-5 h-5 rounded-lg border border-text-muted flex items-center justify-center shrink-0 hover:border-text-primary transition-colors" role="checkbox" type="button">
+<span class="material-symbols-outlined text-[14px] text-background-main hidden" data-icon="check">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<p class="task-title font-body-md text-body-md text-text-primary leading-snug">
+                Review <mark class="bg-surface-elevated text-text-primary px-1 py-0.5 rounded font-semibold">API</mark> architecture
+              </p>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">
+                Today, 2:00 PM · High · Engineering
+              </p>
+</div>
+</div>
+<!-- Task 3 (Completed) -->
+<div class="task-row min-h-[60px] py-3.5 flex items-start gap-3.5 group" data-status="completed">
+<button aria-checked="true" class="task-checkbox mt-0.5 w-5 h-5 rounded-lg border border-text-primary bg-text-primary flex items-center justify-center shrink-0 transition-colors" role="checkbox" type="button">
+<span class="material-symbols-outlined text-[14px] text-background-main block" data-icon="check">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<p class="task-title font-body-md text-body-md text-text-muted line-through leading-snug">
+                Ship v2.4 calendar API endpoint
+              </p>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">
+                Completed Oct 21 · Core Platform
+              </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 2) PROJECTS · 1 -->
+<section class="py-5" data-section="projects">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-label-sm text-label-sm text-text-muted tracking-wider">PROJECTS · 1</h2>
+</div>
+<a class="flex items-center gap-3.5 py-2.5 -mx-2 px-2 rounded-xl hover:bg-background-secondary transition-colors" href="#core-platform">
+<div class="w-9 h-9 rounded-lg bg-surface border border-border-subtle flex items-center justify-center shrink-0 text-text-secondary">
+<span class="material-symbols-outlined text-[18px]" data-icon="folder">folder</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-title-sm text-title-sm text-text-primary">Core Platform</p>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">8 active tasks · API &amp; Infrastructure</p>
+</div>
+<span class="material-symbols-outlined text-[18px] text-text-muted" data-icon="chevron_right">chevron_right</span>
+</a>
+</section>
+<!-- 3) CATEGORIES · 1 -->
+<section class="py-5" data-section="categories">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-label-sm text-label-sm text-text-muted tracking-wider">CATEGORIES · 1</h2>
+</div>
+<a class="flex items-center gap-3.5 py-2.5 -mx-2 px-2 rounded-xl hover:bg-background-secondary transition-colors" href="#engineering">
+<div class="w-9 h-9 rounded-lg bg-surface border border-border-subtle flex items-center justify-center shrink-0 text-text-secondary">
+<span class="material-symbols-outlined text-[18px]" data-icon="terminal">terminal</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-title-sm text-title-sm text-text-primary">Engineering</p>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">12 tasks · Core platform, APIs, and infrastructure</p>
+</div>
+<span class="material-symbols-outlined text-[18px] text-text-muted" data-icon="chevron_right">chevron_right</span>
+</a>
+</section>
+<!-- 4) LABELS · 1 -->
+<section class="py-5" data-section="labels">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-label-sm text-label-sm text-text-muted tracking-wider">LABELS · 1</h2>
+</div>
+<a class="flex items-center gap-3.5 py-2.5 -mx-2 px-2 rounded-xl hover:bg-background-secondary transition-colors" href="#label-api">
+<div class="w-9 h-9 rounded-lg bg-surface border border-border-subtle flex items-center justify-center shrink-0 text-text-secondary">
+<span class="material-symbols-outlined text-[18px]" data-icon="label">label</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-title-sm text-title-sm text-text-primary">#api</p>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">4 tasks</p>
+</div>
+<span class="material-symbols-outlined text-[18px] text-text-muted" data-icon="chevron_right">chevron_right</span>
+</a>
+</section>
+</main>
+</div>
+<script>
+    const searchInput = document.getElementById('search-input');
+    const clearBtn = document.getElementById('clear-search');
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const sections = document.querySelectorAll('main > section');
+    const taskRows = document.querySelectorAll('.task-row');
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+      clearBtn.classList.add('hidden');
+    });
+
+    searchInput.addEventListener('input', () => {
+      clearBtn.classList.toggle('hidden', searchInput.value.length === 0);
+    });
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const filter = pill.dataset.filter;
+
+        filterPills.forEach(p => {
+          p.classList.remove('bg-text-primary', 'text-background-main');
+          p.classList.add('bg-background-secondary', 'text-text-secondary', 'border', 'border-border-subtle');
+        });
+        pill.classList.add('bg-text-primary', 'text-background-main');
+        pill.classList.remove('bg-background-secondary', 'text-text-secondary', 'border', 'border-border-subtle');
+
+        sections.forEach(section => {
+          const type = section.dataset.section;
+          if (filter === 'all') {
+            section.classList.remove('hidden');
+            if (type === 'tasks') {
+              taskRows.forEach(row => row.classList.remove('hidden'));
+            }
+          } else if (filter === 'active' || filter === 'completed') {
+            section.classList.toggle('hidden', type !== 'tasks');
+            if (type === 'tasks') {
+              taskRows.forEach(row => {
+                row.classList.toggle('hidden', row.dataset.status !== filter);
+              });
+            }
+          } else {
+            section.classList.toggle('hidden', type !== filter);
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('.task-checkbox').forEach(box => {
+      box.addEventListener('click', () => {
+        const isChecked = box.getAttribute('aria-checked') === 'true';
+        const nextState = !isChecked;
+        box.setAttribute('aria-checked', String(nextState));
+
+        const icon = box.querySelector('span');
+        const row = box.closest('.task-row');
+        const title = row.querySelector('.task-title');
+
+        if (nextState) {
+          box.classList.add('bg-text-primary', 'border-text-primary');
+          box.classList.remove('border-text-muted');
+          icon.classList.remove('hidden');
+          icon.classList.add('block');
+          title.classList.add('line-through', 'text-text-muted');
+          title.classList.remove('text-text-primary');
+          row.dataset.status = 'completed';
+        } else {
+          box.classList.remove('bg-text-primary', 'border-text-primary');
+          box.classList.add('border-text-muted');
+          icon.classList.add('hidden');
+          icon.classList.remove('block');
+          title.classList.remove('line-through', 'text-text-muted');
+          title.classList.add('text-text-primary');
+          row.dataset.status = 'active';
+        }
+      });
+    });
+  </script>
+<script src="./prototype-nav.js" data-prototype-nav="true"></script>
+</body></html>

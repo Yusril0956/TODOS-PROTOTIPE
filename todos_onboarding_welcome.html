@@ -1,0 +1,199 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TODOS — Welcome</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#ffb4ab",
+            "surface-container-lowest": "#0e0e0e",
+            "surface-variant": "#353534",
+            "on-error-container": "#ffdad6",
+            "on-surface-variant": "#c4c7c8",
+            "on-background": "#e5e2e1",
+            "text-muted": "#8e8e8e",
+            "surface-dim": "#131313",
+            "on-primary-fixed-variant": "#454747",
+            "secondary-fixed": "#e3e2e2",
+            "tertiary-fixed": "#eae1dd",
+            "surface-container-low": "#1c1b1b",
+            "error-container": "#93000a",
+            "background-main": "#090909",
+            "surface-elevated": "#222222",
+            "text-secondary": "#A0A0A0",
+            "surface-tint": "#c6c6c7",
+            "tertiary-container": "#eae1dd",
+            "background": "#131313",
+            "text-primary": "#F5F5F5",
+            "tertiary-fixed-dim": "#cec5c1",
+            "surface": "#191919",
+            "surface-bright": "#3a3939",
+            "secondary-fixed-dim": "#c7c6c6",
+            "primary": "#ffffff",
+            "on-tertiary": "#342f2d",
+            "tertiary": "#ffffff",
+            "surface-container-high": "#2a2a2a",
+            "secondary-container": "#484949",
+            "primary-container": "#e2e2e2",
+            "on-secondary-container": "#b8b8b8",
+            "surface-container": "#201f1f",
+            "outline-variant": "#444748",
+            "inverse-surface": "#e5e2e1",
+            "on-tertiary-fixed-variant": "#4b4643",
+            "on-tertiary-container": "#696360",
+            "surface-container-highest": "#353534",
+            "on-tertiary-fixed": "#1f1b19",
+            "on-primary-container": "#636565",
+            "primary-fixed-dim": "#c6c6c7",
+            "secondary": "#c7c6c6",
+            "on-secondary-fixed-variant": "#464747",
+            "outline": "#8e9192",
+            "inverse-on-surface": "#313030",
+            "on-error": "#690005",
+            "primary-fixed": "#e2e2e2",
+            "background-secondary": "#111111",
+            "on-primary-fixed": "#1a1c1c",
+            "on-secondary": "#2f3131",
+            "on-surface": "#e5e2e1",
+            "border": "#262626",
+            "border-subtle": "#303030",
+            "on-secondary-fixed": "#1a1c1c",
+            "on-primary": "#2f3131",
+            "inverse-primary": "#5d5f5f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Manrope"],
+            "body-sm": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-md": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "title-md": ["Manrope"],
+            "label-md": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "title-sm": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "title-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-background-main text-text-primary min-h-[884px] flex justify-center selection:bg-text-primary selection:text-background-main" data-stitch-vh="min-h-[884px]===min-h-screen">
+<main class="w-full max-w-md min-h-[884px] flex flex-col justify-between px-6 pt-14 pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Top Brand Identity -->
+<header class="flex flex-col items-center text-center space-y-4">
+<div class="w-12 h-12 rounded-xl bg-background-secondary border border-border-subtle flex items-center justify-center">
+<svg aria-hidden="true" class="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24">
+<rect height="17" rx="4" width="17" x="3.5" y="3.5"></rect>
+<path d="M8.5 12.5L10.75 14.75L15.75 9.5"></path>
+</svg>
+</div>
+<span class="font-title-lg text-title-lg text-text-primary tracking-tight font-bold">TODOS</span>
+</header>
+<!-- Center Editorial Visual & Copy -->
+<section class="flex flex-col items-center text-center my-auto py-8">
+<!-- Subtle Abstract Monochromatic Line/Grid Visual -->
+<div class="w-full max-w-[260px] mb-10 relative">
+<div class="border border-border-subtle rounded-xl bg-background-secondary p-4 relative overflow-hidden">
+<!-- Architectural Hairline Grid -->
+<div class="grid grid-cols-3 gap-2.5 opacity-90">
+<div class="h-10 rounded-lg border border-border-subtle bg-surface flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-text-primary"></span>
+</div>
+<div class="h-10 rounded-lg border border-border-subtle col-span-2 flex items-center px-3">
+<span class="w-16 h-1 bg-text-secondary/40 rounded-full"></span>
+</div>
+<div class="h-10 rounded-lg border border-border-subtle col-span-2 flex items-center px-3 gap-2.5">
+<span class="w-3.5 h-3.5 rounded border border-text-muted flex-shrink-0"></span>
+<span class="w-20 h-1 bg-text-muted/50 rounded-full"></span>
+</div>
+<div class="h-10 rounded-lg border border-border-subtle bg-surface-elevated/40 flex items-center justify-center">
+<span class="w-3.5 h-3.5 rounded bg-text-primary flex items-center justify-center">
+<svg class="w-2.5 h-2.5 text-background-main" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 12 12">
+<path d="M2.5 6.5L5 9L9.5 3.5"></path>
+</svg>
+</span>
+</div>
+</div>
+<!-- Vertical Hairline Detail -->
+<div class="absolute top-0 right-6 w-px h-full bg-border-subtle/50 pointer-events-none"></div>
+</div>
+</div>
+<!-- Expressive Concise Headline -->
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-text-primary mb-4">
+        Organize your day with calm clarity.
+      </h1>
+<!-- Short 2-line Supporting Description -->
+<p class="font-body-md text-body-md text-text-secondary max-w-[300px]">
+        A distraction-free workspace for your tasks, focus sessions, and daily priorities.
+      </p>
+</section>
+<!-- Bottom Primary Action -->
+<footer class="w-full pt-4">
+<button class="w-full h-14 rounded-xl bg-text-primary text-background-main font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-150 hover:bg-primary-container active:scale-[0.98]" type="button">
+<span>Get Started</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</footer>
+</main>
+<script src="./prototype-nav.js" data-prototype-nav="true"></script>
+</body></html>

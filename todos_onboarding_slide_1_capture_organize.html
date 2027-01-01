@@ -1,0 +1,249 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TODOS — Capture &amp; Organize</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#ffb4ab",
+            "surface-container-lowest": "#0e0e0e",
+            "surface-variant": "#353534",
+            "on-error-container": "#ffdad6",
+            "on-surface-variant": "#c4c7c8",
+            "on-background": "#e5e2e1",
+            "text-muted": "#8e8e8e",
+            "surface-dim": "#131313",
+            "on-primary-fixed-variant": "#454747",
+            "secondary-fixed": "#e3e2e2",
+            "tertiary-fixed": "#eae1dd",
+            "surface-container-low": "#1c1b1b",
+            "error-container": "#93000a",
+            "background-main": "#090909",
+            "surface-elevated": "#222222",
+            "text-secondary": "#A0A0A0",
+            "surface-tint": "#c6c6c7",
+            "tertiary-container": "#eae1dd",
+            "background": "#131313",
+            "text-primary": "#F5F5F5",
+            "tertiary-fixed-dim": "#cec5c1",
+            "surface": "#191919",
+            "surface-bright": "#3a3939",
+            "secondary-fixed-dim": "#c7c6c6",
+            "primary": "#ffffff",
+            "on-tertiary": "#342f2d",
+            "tertiary": "#ffffff",
+            "surface-container-high": "#2a2a2a",
+            "secondary-container": "#484949",
+            "primary-container": "#e2e2e2",
+            "on-secondary-container": "#b8b8b8",
+            "surface-container": "#201f1f",
+            "outline-variant": "#444748",
+            "inverse-surface": "#e5e2e1",
+            "on-tertiary-fixed-variant": "#4b4643",
+            "on-tertiary-container": "#696360",
+            "surface-container-highest": "#353534",
+            "on-tertiary-fixed": "#1f1b19",
+            "on-primary-container": "#636565",
+            "primary-fixed-dim": "#c6c6c7",
+            "secondary": "#c7c6c6",
+            "on-secondary-fixed-variant": "#464747",
+            "outline": "#8e9192",
+            "inverse-on-surface": "#313030",
+            "on-error": "#690005",
+            "primary-fixed": "#e2e2e2",
+            "background-secondary": "#111111",
+            "on-primary-fixed": "#1a1c1c",
+            "on-secondary": "#2f3131",
+            "on-surface": "#e5e2e1",
+            "border": "#262626",
+            "border-subtle": "#303030",
+            "on-secondary-fixed": "#1a1c1c",
+            "on-primary": "#2f3131",
+            "inverse-primary": "#5d5f5f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Manrope"],
+            "body-sm": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-md": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "title-md": ["Manrope"],
+            "label-md": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "title-sm": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "title-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-background-main text-text-primary antialiased selection:bg-text-primary selection:text-background-main">
+<main class="max-w-md mx-auto min-h-[884px] flex flex-col justify-between px-5 pt-4 pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Top Bar with Skip Action -->
+<header class="flex items-center justify-end h-12">
+<button class="font-label-lg text-label-lg text-text-secondary hover:text-text-primary transition-colors duration-150 px-2 py-1 rounded-lg active:scale-95" type="button">
+        Skip
+      </button>
+</header>
+<!-- Upper Area: Monochromatic Interface Preview Card -->
+<section class="flex-1 flex flex-col justify-center py-6">
+<div class="relative bg-background-secondary border border-border-subtle rounded-xl p-5 overflow-hidden">
+<!-- Subtle architectural corner line -->
+<div class="absolute top-0 right-6 w-px h-5 bg-border-subtle"></div>
+<!-- Preview Header: Inbox & Quick Capture -->
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-text-primary text-[18px]">inbox</span>
+<span class="font-label-md text-label-md text-text-primary">Inbox</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">3 captured</span>
+</div>
+<!-- Quick Capture Input Mock -->
+<div class="bg-surface border border-border-subtle rounded-xl px-3.5 py-2.5 flex items-center justify-between mb-5">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-text-secondary text-[18px]">add</span>
+<span class="font-body-md text-body-md text-text-primary">Migrate Redis cluster</span>
+<span class="w-0.5 h-4 bg-text-primary animate-pulse"></span>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle rounded-lg px-2 py-0.5">
+            #infra
+          </span>
+</div>
+<!-- Divider -->
+<div class="flex items-center gap-2 mb-3">
+<span class="font-label-sm text-label-sm text-text-muted">Organized into Projects</span>
+<div class="flex-1 h-px bg-border-subtle"></div>
+</div>
+<!-- Structured Task Rows -->
+<div class="divide-y divide-border-subtle">
+<!-- Row 1: Featured -->
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-4 h-4 rounded-lg border border-text-secondary shrink-0"></div>
+<span class="font-body-md text-body-md text-text-primary truncate">Deploy auth gateway</span>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<span class="font-label-sm text-label-sm text-text-primary bg-surface-elevated border border-border-subtle rounded-full px-2.5 py-0.5">
+                Core Platform
+              </span>
+<span class="font-label-sm text-label-sm text-text-secondary px-1.5 py-0.5">
+                #infra
+              </span>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-4 h-4 rounded-lg border border-text-muted shrink-0"></div>
+<span class="font-body-md text-body-md text-text-secondary truncate">Audit API rate limits</span>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<span class="font-label-sm text-label-sm text-text-secondary bg-surface border border-border-subtle rounded-full px-2.5 py-0.5">
+                Core Platform
+              </span>
+<span class="font-label-sm text-label-sm text-text-muted px-1.5 py-0.5">
+                #security
+              </span>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="pt-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-4 h-4 rounded-lg bg-text-primary border border-text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-background-main text-[12px]" style="font-variation-settings: &#39;wght&#39; 600;">check</span>
+</div>
+<span class="font-body-md text-body-md text-text-muted line-through truncate">Update schema docs</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted px-1.5 py-0.5 shrink-0">
+              #docs
+            </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Lower Area: Headline, Copy, Progress Indicator & Next CTA -->
+<section class="space-y-8">
+<div class="space-y-3">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-text-primary">
+          Capture &amp; Organize
+        </h1>
+<p class="font-body-md text-body-md text-text-secondary">
+          Capture fleeting thoughts into your Inbox in seconds, then structure them into focused projects and categories without friction.
+        </p>
+</div>
+<!-- Progress Dots & Next Button -->
+<div class="space-y-6">
+<!-- 3-dot progress indicator (dot 1 active) -->
+<div aria-label="Slide 1 of 3" class="flex items-center gap-2">
+<span class="w-6 h-1.5 rounded-full bg-text-primary"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-border-subtle"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-border-subtle"></span>
+</div>
+<!-- Primary Next Button -->
+<button class="w-full bg-text-primary text-background-main font-label-lg text-label-lg py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 hover:bg-primary-container transition-colors duration-150 active:scale-95" type="button">
+<span>Next</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</section>
+</main>
+<script src="./prototype-nav.js" data-prototype-nav="true"></script>
+</body></html>

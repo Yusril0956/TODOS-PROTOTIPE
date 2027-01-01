@@ -1,0 +1,404 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TODOS — Insights</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#c6c6c7",
+            "background": "#131313",
+            "error-container": "#93000a",
+            "on-secondary-container": "#b8b8b8",
+            "surface-elevated": "#222222",
+            "background-main": "#090909",
+            "on-tertiary-fixed-variant": "#4b4643",
+            "outline": "#8e9192",
+            "surface-container-high": "#2a2a2a",
+            "on-primary": "#2f3131",
+            "on-error": "#690005",
+            "on-surface": "#e5e2e1",
+            "surface-container-low": "#1c1b1b",
+            "secondary": "#c7c6c6",
+            "surface-container-highest": "#353534",
+            "text-muted": "#8e8e8e",
+            "text-secondary": "#A0A0A0",
+            "surface-variant": "#353534",
+            "on-primary-fixed": "#1a1c1c",
+            "border": "#262626",
+            "border-subtle": "#303030",
+            "primary-fixed-dim": "#c6c6c7",
+            "on-secondary-fixed-variant": "#464747",
+            "inverse-surface": "#e5e2e1",
+            "on-surface-variant": "#c4c7c8",
+            "tertiary-fixed": "#eae1dd",
+            "on-secondary-fixed": "#1a1c1c",
+            "tertiary": "#ffffff",
+            "on-secondary": "#2f3131",
+            "secondary-fixed": "#e3e2e2",
+            "surface-bright": "#3a3939",
+            "outline-variant": "#444748",
+            "primary-container": "#e2e2e2",
+            "text-primary": "#F5F5F5",
+            "on-tertiary-container": "#696360",
+            "surface-container": "#201f1f",
+            "surface-dim": "#131313",
+            "on-primary-container": "#636565",
+            "inverse-primary": "#5d5f5f",
+            "on-background": "#e5e2e1",
+            "primary": "#ffffff",
+            "secondary-fixed-dim": "#c7c6c6",
+            "on-tertiary-fixed": "#1f1b19",
+            "error": "#ffb4ab",
+            "on-tertiary": "#342f2d",
+            "background-secondary": "#111111",
+            "surface": "#191919",
+            "primary-fixed": "#e2e2e2",
+            "inverse-on-surface": "#313030",
+            "tertiary-container": "#eae1dd",
+            "on-primary-fixed-variant": "#454747",
+            "surface-container-lowest": "#0e0e0e",
+            "tertiary-fixed-dim": "#cec5c1",
+            "secondary-container": "#484949",
+            "on-error-container": "#ffdad6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "body-md": ["Manrope"],
+            "title-sm": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "title-lg": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "label-md": ["Manrope"],
+            "body-sm": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "title-md": ["Manrope"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-background-main text-text-primary min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+<div class="w-full max-w-md min-h-[884px] bg-background-main relative flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-40 bg-background-main/95 backdrop-blur-md flex justify-between items-center w-full px-5 h-16">
+<div class="flex items-baseline gap-1.5">
+<span class="text-title-lg font-title-lg text-on-surface dark:text-on-surface tracking-tight font-extrabold">TODOS</span>
+<span class="text-title-sm font-title-sm text-text-muted">/ Insights</span>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Search" class="p-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined text-[22px]" data-icon="search">search</span>
+</button>
+<button aria-label="Profile" class="p-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined text-[22px]" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex-1 px-5 pt-6 pb-36 space-y-10">
+<!-- Editorial Header & Time Range Selector -->
+<section class="space-y-5">
+<div class="space-y-1">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-text-primary tracking-tight">Insights</h1>
+<p class="font-body-md text-body-md text-text-secondary">Your productivity &amp; focus summary</p>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 py-0.5" id="time-range-bar">
+<button class="range-pill shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-text-primary text-background-main transition-all duration-150" data-range="This Week">This Week</button>
+<button class="range-pill shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-background-secondary text-text-secondary border border-border-subtle hover:text-text-primary transition-all duration-150" data-range="Last Week">Last Week</button>
+<button class="range-pill shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-background-secondary text-text-secondary border border-border-subtle hover:text-text-primary transition-all duration-150" data-range="This Month">This Month</button>
+<button class="range-pill shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-background-secondary text-text-secondary border border-border-subtle hover:text-text-primary transition-all duration-150" data-range="Last Month">Last Month</button>
+<button class="range-pill shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-background-secondary text-text-secondary border border-border-subtle hover:text-text-primary transition-all duration-150" data-range="Custom">Custom</button>
+</div>
+</section>
+<!-- Key Productivity Metrics (2-Column Typographic Grid) -->
+<section aria-label="Key Productivity Metrics" class="border-t border-b border-border-subtle">
+<div class="grid grid-cols-2 divide-x divide-border-subtle">
+<div class="py-5 pr-4 space-y-1.5">
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Tasks Completed</span>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-md text-headline-md text-text-primary tabular-nums">42</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary tabular-nums">↗ +12% vs last week</p>
+</div>
+<div class="py-5 pl-4 space-y-1.5">
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Completion Rate</span>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-md text-headline-md text-text-primary tabular-nums">84%</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary tabular-nums">↗ +4%</p>
+</div>
+</div>
+<div class="grid grid-cols-2 divide-x divide-border-subtle border-t border-border-subtle">
+<div class="py-5 pr-4 space-y-1.5">
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Total Focus Time</span>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-md text-headline-md text-text-primary tabular-nums">6h 45m</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary tabular-nums">↗ +1h 15m</p>
+</div>
+<div class="py-5 pl-4 space-y-1.5">
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Overdue Tasks</span>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-md text-headline-md text-text-primary tabular-nums">2</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary tabular-nums">↘ -3</p>
+</div>
+</div>
+<div class="flex items-center justify-between py-3.5 border-t border-border-subtle font-body-sm text-body-sm text-text-secondary tabular-nums">
+<span>Tasks Created: <strong class="text-text-primary font-semibold">50</strong></span>
+<span class="text-border-subtle">|</span>
+<span>Avg Daily: <strong class="text-text-primary font-semibold">6.0</strong></span>
+</div>
+</section>
+<!-- Task Completion Trends -->
+<section class="space-y-4">
+<div class="flex items-center justify-between gap-3">
+<h2 class="font-label-sm text-label-sm text-text-muted tracking-widest">COMPLETION TRENDS</h2>
+<div class="inline-flex items-center bg-background-secondary border border-border-subtle rounded-lg p-0.5" id="trend-toggle">
+<button class="trend-btn px-2.5 py-1 rounded text-label-sm font-label-sm bg-surface-elevated text-text-primary transition-colors" data-mode="Daily">Daily</button>
+<button class="trend-btn px-2.5 py-1 rounded text-label-sm font-label-sm text-text-muted hover:text-text-secondary transition-colors" data-mode="Weekly">Weekly</button>
+<button class="trend-btn px-2.5 py-1 rounded text-label-sm font-label-sm text-text-muted hover:text-text-secondary transition-colors" data-mode="Monthly">Monthly</button>
+</div>
+</div>
+<div class="bg-background-secondary border border-border-subtle rounded-xl p-5 pt-7 relative">
+<!-- Subtle horizontal guide lines -->
+<div class="relative h-40 flex items-end justify-between gap-2.5 pt-6">
+<div class="absolute inset-x-0 top-6 border-t border-dashed border-border-subtle/60 pointer-events-none"></div>
+<div class="absolute inset-x-0 top-1/2 border-t border-dashed border-border-subtle/60 pointer-events-none"></div>
+<!-- Mon -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full max-w-[24px] bg-surface-bright rounded-t-lg transition-all duration-300" style="height: 44%"></div>
+<span class="font-label-sm text-label-sm text-text-muted">Mon</span>
+</div>
+<!-- Tue -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full max-w-[24px] bg-surface-bright rounded-t-lg transition-all duration-300" style="height: 62%"></div>
+<span class="font-label-sm text-label-sm text-text-muted">Tue</span>
+</div>
+<!-- Wed -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full max-w-[24px] bg-text-muted rounded-t-lg transition-all duration-300" style="height: 55%"></div>
+<span class="font-label-sm text-label-sm text-text-muted">Wed</span>
+</div>
+<!-- Thu (Highlighted) -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end relative">
+<div class="absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-surface-elevated border border-border-subtle px-2 py-0.5 rounded text-label-sm font-label-sm text-text-primary tabular-nums shadow-none">
+                Thu · 9 tasks
+              </div>
+<div class="w-full max-w-[24px] bg-text-primary rounded-t-lg transition-all duration-300" style="height: 88%"></div>
+<span class="font-label-sm text-label-sm text-text-primary">Thu</span>
+</div>
+<!-- Fri -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full max-w-[24px] bg-text-muted rounded-t-lg transition-all duration-300" style="height: 70%"></div>
+<span class="font-label-sm text-label-sm text-text-muted">Fri</span>
+</div>
+<!-- Sat -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full max-w-[24px] bg-surface-bright rounded-t-lg transition-all duration-300" style="height: 36%"></div>
+<span class="font-label-sm text-label-sm text-text-muted">Sat</span>
+</div>
+<!-- Sun -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full max-w-[24px] bg-surface-bright rounded-t-lg transition-all duration-300" style="height: 28%"></div>
+<span class="font-label-sm text-label-sm text-text-muted">Sun</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Productivity Patterns -->
+<section class="space-y-3">
+<h2 class="font-label-sm text-label-sm text-text-muted tracking-widest">PATTERNS</h2>
+<div class="border-t border-b border-border-subtle divide-y divide-border-subtle">
+<div class="py-3.5 flex items-center justify-between gap-4">
+<span class="font-body-md text-body-md text-text-secondary">Most productive day</span>
+<span class="font-title-sm text-title-sm text-text-primary tabular-nums">Thursday (9 avg)</span>
+</div>
+<div class="py-3.5 flex items-center justify-between gap-4">
+<span class="font-body-md text-body-md text-text-secondary">Peak focus window</span>
+<span class="font-title-sm text-title-sm text-text-primary tabular-nums">9:00 AM – 12:00 PM</span>
+</div>
+<div class="py-3.5 flex items-center justify-between gap-4">
+<span class="font-body-md text-body-md text-text-secondary">Completion consistency</span>
+<span class="font-title-sm text-title-sm text-text-primary tabular-nums">6 of 7 days</span>
+</div>
+</div>
+</section>
+<!-- Task Distribution -->
+<section class="space-y-4">
+<h2 class="font-label-sm text-label-sm text-text-muted tracking-widest">TASK DISTRIBUTION</h2>
+<div class="space-y-4">
+<div class="w-full h-2.5 rounded-full overflow-hidden flex gap-0.5 bg-background-secondary">
+<div class="h-full bg-text-primary" style="width: 63.6%"></div>
+<div class="h-full bg-on-surface-variant" style="width: 21.2%"></div>
+<div class="h-full bg-text-muted" style="width: 3.1%"></div>
+<div class="h-full bg-surface-bright" style="width: 12.1%"></div>
+</div>
+<div class="grid grid-cols-2 gap-y-2.5 gap-x-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-text-primary"></span>
+<span class="font-body-sm text-body-sm text-text-secondary">Completed</span>
+</div>
+<span class="font-title-sm text-title-sm text-text-primary tabular-nums">42</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-on-surface-variant"></span>
+<span class="font-body-sm text-body-sm text-text-secondary">Active</span>
+</div>
+<span class="font-title-sm text-title-sm text-text-primary tabular-nums">14</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-text-muted"></span>
+<span class="font-body-sm text-body-sm text-text-secondary">Overdue</span>
+</div>
+<span class="font-title-sm text-title-sm text-text-primary tabular-nums">2</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-surface-bright"></span>
+<span class="font-body-sm text-body-sm text-text-secondary">Archived</span>
+</div>
+<span class="font-title-sm text-title-sm text-text-primary tabular-nums">8</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Project Progress Insights -->
+<section class="space-y-3">
+<h2 class="font-label-sm text-label-sm text-text-muted tracking-widest">PROJECT PROGRESS</h2>
+<div class="border-t border-b border-border-subtle divide-y divide-border-subtle">
+<a class="py-4 flex items-center justify-between gap-4 group" href="#">
+<div class="flex-1 space-y-2">
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-title-md text-title-md text-text-primary group-hover:text-text-secondary transition-colors">Core Platform</span>
+<span class="font-body-sm text-body-sm text-text-secondary tabular-nums">67% · 3 remaining</span>
+</div>
+<div class="w-full h-1 bg-surface-bright rounded-full overflow-hidden">
+<div class="h-full bg-text-primary rounded-full" style="width: 67%"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-muted group-hover:text-text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="py-4 flex items-center justify-between gap-4 group" href="#">
+<div class="flex-1 space-y-2">
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-title-md text-title-md text-text-primary group-hover:text-text-secondary transition-colors">Mobile Design System</span>
+<span class="font-body-sm text-body-sm text-text-secondary tabular-nums">90% · 1 remaining</span>
+</div>
+<div class="w-full h-1 bg-surface-bright rounded-full overflow-hidden">
+<div class="h-full bg-text-primary rounded-full" style="width: 90%"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-muted group-hover:text-text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- Focus Statistics -->
+<section class="space-y-3">
+<h2 class="font-label-sm text-label-sm text-text-muted tracking-widest">FOCUS STATISTICS</h2>
+<div class="bg-background-secondary border border-border-subtle rounded-xl px-4 py-3.5">
+<p class="font-body-md text-body-md text-text-secondary tabular-nums">
+<span class="text-text-primary font-semibold">16</span> Sessions · <span class="text-text-primary font-semibold">25m</span> avg · Most focused: <span class="text-text-primary font-semibold">Thu (2h 05m)</span>
+</p>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (Floating Capsule Dock) -->
+<nav aria-label="Primary Navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] h-[60px] z-50 bg-background-secondary/95 backdrop-blur-md border border-border rounded-3xl px-2 flex items-center justify-between"><a aria-label="Home" class="flex items-center justify-center w-11 h-11 rounded-full text-text-secondary hover:text-on-background transition-colors duration-150" href="#"><span class="material-symbols-outlined text-[20px]">home</span></a><a aria-label="Today" class="flex items-center justify-center w-11 h-11 rounded-full text-text-secondary hover:text-on-background transition-colors duration-150" href="#"><span class="material-symbols-outlined text-[20px]">today</span></a><a aria-label="Projects" class="flex items-center justify-center w-11 h-11 rounded-full text-text-secondary hover:text-on-background transition-colors duration-150" href="#"><span class="material-symbols-outlined text-[20px]">folder</span></a><a aria-label="Calendar" class="flex items-center justify-center w-11 h-11 rounded-full text-text-secondary hover:text-on-background transition-colors duration-150" href="#"><span class="material-symbols-outlined text-[20px]">calendar_today</span></a><a aria-label="More" class="flex items-center gap-1.5 bg-surface-elevated text-on-background rounded-full px-3.5 py-2 transition-colors duration-150" href="#"><span class="material-symbols-outlined text-[20px]">more_horiz</span><span class="text-label-sm font-label-sm">More</span></a></nav>
+</div>
+<script>
+    document.querySelectorAll('.range-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.range-pill').forEach(b => {
+          b.className = 'range-pill shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-background-secondary text-text-secondary border border-border-subtle hover:text-text-primary transition-all duration-150';
+        });
+        btn.className = 'range-pill shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-text-primary text-background-main transition-all duration-150';
+      });
+    });
+
+    document.querySelectorAll('.trend-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.trend-btn').forEach(b => {
+          b.className = 'trend-btn px-2.5 py-1 rounded text-label-sm font-label-sm text-text-muted hover:text-text-secondary transition-colors';
+        });
+        btn.className = 'trend-btn px-2.5 py-1 rounded text-label-sm font-label-sm bg-surface-elevated text-text-primary transition-colors';
+      });
+    });
+  </script>
+
+
+<script src="./prototype-nav.js" data-prototype-nav="true"></script>
+</body></html>

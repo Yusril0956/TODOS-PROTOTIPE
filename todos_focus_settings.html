@@ -1,0 +1,357 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Focus Settings — TODOS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background-secondary": "#111111",
+            "surface-bright": "#3a3939",
+            "surface-variant": "#353534",
+            "on-error": "#690005",
+            "error": "#ffb4ab",
+            "on-primary": "#2f3131",
+            "background-main": "#090909",
+            "error-container": "#93000a",
+            "on-error-container": "#ffdad6",
+            "on-background": "#e5e2e1",
+            "on-primary-fixed": "#1a1c1c",
+            "border": "#262626",
+            "border-subtle": "#303030",
+            "on-secondary-fixed": "#1a1c1c",
+            "text-secondary": "#A0A0A0",
+            "outline": "#8e9192",
+            "on-tertiary-fixed-variant": "#4b4643",
+            "tertiary-fixed": "#eae1dd",
+            "inverse-surface": "#e5e2e1",
+            "on-surface-variant": "#c4c7c8",
+            "tertiary-container": "#eae1dd",
+            "surface-container": "#201f1f",
+            "text-muted": "#8e8e8e",
+            "on-surface": "#e5e2e1",
+            "primary-fixed": "#e2e2e2",
+            "tertiary-fixed-dim": "#cec5c1",
+            "on-secondary-fixed-variant": "#464747",
+            "outline-variant": "#444748",
+            "tertiary": "#ffffff",
+            "on-tertiary-container": "#696360",
+            "inverse-primary": "#5d5f5f",
+            "surface-container-high": "#2a2a2a",
+            "surface-container-lowest": "#0e0e0e",
+            "primary-fixed-dim": "#c6c6c7",
+            "text-primary": "#F5F5F5",
+            "secondary-container": "#484949",
+            "on-tertiary": "#342f2d",
+            "primary": "#ffffff",
+            "surface-tint": "#c6c6c7",
+            "on-primary-fixed-variant": "#454747",
+            "primary-container": "#e2e2e2",
+            "on-primary-container": "#636565",
+            "secondary-fixed-dim": "#c7c6c6",
+            "secondary": "#c7c6c6",
+            "surface-container-low": "#1c1b1b",
+            "surface": "#191919",
+            "background": "#131313",
+            "surface-elevated": "#222222",
+            "secondary-fixed": "#e3e2e2",
+            "surface-dim": "#131313",
+            "surface-container-highest": "#353534",
+            "inverse-on-surface": "#313030",
+            "on-secondary": "#2f3131",
+            "on-tertiary-fixed": "#1f1b19",
+            "on-secondary-container": "#b8b8b8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "label-md": ["Manrope"],
+            "body-sm": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "title-sm": ["Manrope"],
+            "title-lg": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "title-md": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "body-md": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "headline-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: #090909;
+      color: #F5F5F5;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-background-main text-text-primary min-h-[884px] antialiased selection:bg-text-primary selection:text-background-main" data-stitch-vh="min-h-[884px]===min-h-screen">
+<div class="max-w-md mx-auto min-h-[884px] flex flex-col bg-background-main" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-background-main/95 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-4 h-16">
+<button aria-label="Back" class="w-10 h-10 -ml-2 flex items-center justify-center rounded-xl text-text-primary hover:bg-surface active:scale-95 transition-all duration-150" data-icon="arrow_back" type="button">
+<span class="material-symbols-outlined text-[22px]">arrow_back</span>
+</button>
+<h1 class="font-title-lg text-title-lg text-text-primary tracking-tight">Focus Settings</h1>
+<button class="px-3 py-2 -mr-2 rounded-xl font-label-lg text-label-lg text-text-primary hover:bg-surface active:scale-95 transition-all duration-150" id="done-btn" type="button">
+          Done
+        </button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-5 pt-4 pb-16 space-y-10">
+<!-- TIMERS Section -->
+<section aria-labelledby="section-timers">
+<div class="pb-3 border-b border-border-subtle">
+<h2 class="font-label-sm text-label-sm text-text-secondary tracking-widest" id="section-timers">TIMERS</h2>
+</div>
+<div class="divide-y divide-border-subtle">
+<!-- Focus duration -->
+<div class="min-h-[64px] py-3.5 flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-text-primary">Focus duration</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Standard deep work block</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button aria-label="Decrease focus duration" class="w-9 h-9 flex items-center justify-center rounded-lg border border-border-subtle bg-background-secondary text-text-secondary hover:text-text-primary hover:bg-surface active:scale-95 transition-all duration-150" data-dir="-1" data-icon="remove" data-stepper="focus" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="min-w-[60px] text-center font-title-sm text-title-sm text-text-primary tabular-nums" id="val-focus">25 min</span>
+<button aria-label="Increase focus duration" class="w-9 h-9 flex items-center justify-center rounded-lg border border-border-subtle bg-background-secondary text-text-secondary hover:text-text-primary hover:bg-surface active:scale-95 transition-all duration-150" data-dir="1" data-icon="add" data-stepper="focus" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Short break -->
+<div class="min-h-[64px] py-3.5 flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-text-primary">Short break</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Rest between sessions</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button aria-label="Decrease short break" class="w-9 h-9 flex items-center justify-center rounded-lg border border-border-subtle bg-background-secondary text-text-secondary hover:text-text-primary hover:bg-surface active:scale-95 transition-all duration-150" data-dir="-1" data-icon="remove" data-stepper="short" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="min-w-[60px] text-center font-title-sm text-title-sm text-text-primary tabular-nums" id="val-short">5 min</span>
+<button aria-label="Increase short break" class="w-9 h-9 flex items-center justify-center rounded-lg border border-border-subtle bg-background-secondary text-text-secondary hover:text-text-primary hover:bg-surface active:scale-95 transition-all duration-150" data-dir="1" data-icon="add" data-stepper="short" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Long break -->
+<div class="min-h-[64px] py-3.5 flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-text-primary">Long break</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Extended recovery period</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button aria-label="Decrease long break" class="w-9 h-9 flex items-center justify-center rounded-lg border border-border-subtle bg-background-secondary text-text-secondary hover:text-text-primary hover:bg-surface active:scale-95 transition-all duration-150" data-dir="-1" data-icon="remove" data-stepper="long" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="min-w-[60px] text-center font-title-sm text-title-sm text-text-primary tabular-nums" id="val-long">15 min</span>
+<button aria-label="Increase long break" class="w-9 h-9 flex items-center justify-center rounded-lg border border-border-subtle bg-background-secondary text-text-secondary hover:text-text-primary hover:bg-surface active:scale-95 transition-all duration-150" data-dir="1" data-icon="add" data-stepper="long" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Long break interval -->
+<div class="min-h-[64px] py-3.5 flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-text-primary">Long break interval</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Sessions before long break</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button aria-label="Decrease interval" class="w-9 h-9 flex items-center justify-center rounded-lg border border-border-subtle bg-background-secondary text-text-secondary hover:text-text-primary hover:bg-surface active:scale-95 transition-all duration-150" data-dir="-1" data-icon="remove" data-stepper="interval" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="min-w-20 text-center font-title-sm text-title-sm text-text-primary tabular-nums" id="val-interval">4 sessions</span>
+<button aria-label="Increase interval" class="w-9 h-9 flex items-center justify-center rounded-lg border border-border-subtle bg-background-secondary text-text-secondary hover:text-text-primary hover:bg-surface active:scale-95 transition-all duration-150" data-dir="1" data-icon="add" data-stepper="interval" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- AUTOMATION Section -->
+<section aria-labelledby="section-automation">
+<div class="pb-3 border-b border-border-subtle">
+<h2 class="font-label-sm text-label-sm text-text-secondary tracking-widest" id="section-automation">AUTOMATION</h2>
+</div>
+<div class="divide-y divide-border-subtle">
+<!-- Auto-start breaks (ON) -->
+<div class="min-h-[64px] py-3.5 flex items-center justify-between gap-4">
+<div class="flex flex-col pr-2">
+<span class="font-body-lg text-body-lg text-text-primary">Auto-start breaks</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Begin break timer automatically</span>
+</div>
+<button aria-checked="true" aria-label="Auto-start breaks" class="toggle-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-text-primary bg-text-primary transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" role="switch" type="button">
+<span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-background-main transition-transform duration-200"></span>
+</button>
+</div>
+<!-- Auto-start focus sessions (OFF) -->
+<div class="min-h-[64px] py-3.5 flex items-center justify-between gap-4">
+<div class="flex flex-col pr-2">
+<span class="font-body-lg text-body-lg text-text-primary">Auto-start focus sessions</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Continue to next block after break</span>
+</div>
+<button aria-checked="false" aria-label="Auto-start focus sessions" class="toggle-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-border-subtle bg-surface-elevated transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" role="switch" type="button">
+<span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-1 rounded-full bg-text-secondary transition-transform duration-200"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- SOUND & NOTIFICATIONS Section -->
+<section aria-labelledby="section-sound">
+<div class="pb-3 border-b border-border-subtle">
+<h2 class="font-label-sm text-label-sm text-text-secondary tracking-widest" id="section-sound">SOUND &amp; NOTIFICATIONS</h2>
+</div>
+<div class="divide-y divide-border-subtle">
+<!-- Session end chime (ON) -->
+<div class="min-h-[64px] py-3.5 flex items-center justify-between gap-4">
+<div class="flex flex-col pr-2">
+<span class="font-body-lg text-body-lg text-text-primary">Session end chime</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Minimalist tone on completion</span>
+</div>
+<button aria-checked="true" aria-label="Session end chime" class="toggle-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-text-primary bg-text-primary transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" role="switch" type="button">
+<span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-background-main transition-transform duration-200"></span>
+</button>
+</div>
+<!-- Vibration (ON) -->
+<div class="min-h-[64px] py-3.5 flex items-center justify-between gap-4">
+<div class="flex flex-col pr-2">
+<span class="font-body-lg text-body-lg text-text-primary">Vibration</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Subtle haptic pulse</span>
+</div>
+<button aria-checked="true" aria-label="Vibration" class="toggle-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-text-primary bg-text-primary transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" role="switch" type="button">
+<span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-background-main transition-transform duration-200"></span>
+</button>
+</div>
+<!-- Ambient sound selector -->
+<button class="w-full min-h-[64px] py-3.5 flex items-center justify-between gap-4 text-left hover:bg-background-secondary/60 -mx-2 px-2 rounded-xl active:scale-[0.99] transition-all duration-150" id="ambient-selector" type="button">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-text-primary">Ambient sound</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Background audio during focus</span>
+</div>
+<div class="flex items-center gap-1.5 text-text-secondary">
+<span class="font-body-md text-body-md text-text-primary" id="ambient-value">Rain · Subtle</span>
+<span class="material-symbols-outlined text-[20px] text-text-secondary" data-icon="chevron_right">chevron_right</span>
+</div>
+</button>
+</div>
+</section>
+</main>
+</div>
+<script>
+    // Monochrome toggle switches
+    document.querySelectorAll('.toggle-switch').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isChecked = btn.getAttribute('aria-checked') === 'true';
+        const next = !isChecked;
+        btn.setAttribute('aria-checked', String(next));
+        const knob = btn.querySelector('.toggle-knob');
+
+        if (next) {
+          btn.classList.remove('border-border-subtle', 'bg-surface-elevated');
+          btn.classList.add('border-text-primary', 'bg-text-primary');
+          knob.classList.remove('translate-x-1', 'bg-text-secondary');
+          knob.classList.add('translate-x-6', 'bg-background-main');
+        } else {
+          btn.classList.remove('border-text-primary', 'bg-text-primary');
+          btn.classList.add('border-border-subtle', 'bg-surface-elevated');
+          knob.classList.remove('translate-x-6', 'bg-background-main');
+          knob.classList.add('translate-x-1', 'bg-text-secondary');
+        }
+      });
+    });
+
+    // Timer steppers
+    const timerState = {
+      focus: { value: 25, min: 5, max: 90, step: 5, unit: 'min' },
+      short: { value: 5, min: 1, max: 30, step: 1, unit: 'min' },
+      long: { value: 15, min: 5, max: 60, step: 5, unit: 'min' },
+      interval: { value: 4, min: 2, max: 8, step: 1, unit: 'sessions' }
+    };
+
+    document.querySelectorAll('[data-stepper]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-stepper');
+        const dir = Number(btn.getAttribute('data-dir'));
+        const item = timerState[key];
+        const nextVal = Math.min(item.max, Math.max(item.min, item.value + dir * item.step));
+        item.value = nextVal;
+        const label = document.getElementById(`val-${key}`);
+        label.textContent = `${nextVal} ${item.unit}`;
+      });
+    });
+
+    // Ambient sound cycle
+    const ambientOptions = ['Rain · Subtle', 'White Noise · Soft', 'Forest · Night', 'Off'];
+    let ambientIdx = 0;
+    const ambientBtn = document.getElementById('ambient-selector');
+    const ambientVal = document.getElementById('ambient-value');
+
+    ambientBtn.addEventListener('click', () => {
+      ambientIdx = (ambientIdx + 1) % ambientOptions.length;
+      ambientVal.textContent = ambientOptions[ambientIdx];
+    });
+  </script>
+<script src="./prototype-nav.js" data-prototype-nav="true"></script>
+</body></html>

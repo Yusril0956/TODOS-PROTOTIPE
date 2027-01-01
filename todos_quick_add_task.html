@@ -1,0 +1,292 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>TODOS — Quick Add Task</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#131313",
+            "on-primary-fixed-variant": "#454747",
+            "error-container": "#93000a",
+            "surface-container-high": "#2a2a2a",
+            "on-surface": "#e5e2e1",
+            "background-secondary": "#111111",
+            "surface-variant": "#353534",
+            "text-primary": "#F5F5F5",
+            "tertiary-fixed-dim": "#cec5c1",
+            "on-secondary-fixed-variant": "#464747",
+            "on-tertiary-container": "#696360",
+            "secondary-fixed": "#e3e2e2",
+            "on-error-container": "#ffdad6",
+            "tertiary-container": "#eae1dd",
+            "outline-variant": "#444748",
+            "text-secondary": "#A0A0A0",
+            "on-primary-fixed": "#1a1c1c",
+            "background-main": "#090909",
+            "secondary-container": "#484949",
+            "on-background": "#e5e2e1",
+            "primary-container": "#e2e2e2",
+            "border": "#262626",
+            "border-subtle": "#303030",
+            "secondary": "#c7c6c6",
+            "surface-bright": "#3a3939",
+            "on-primary-container": "#636565",
+            "inverse-primary": "#5d5f5f",
+            "inverse-surface": "#e5e2e1",
+            "surface": "#191919",
+            "surface-container-lowest": "#0e0e0e",
+            "tertiary-fixed": "#eae1dd",
+            "on-secondary-container": "#b8b8b8",
+            "surface-container": "#201f1f",
+            "primary": "#ffffff",
+            "on-secondary": "#2f3131",
+            "secondary-fixed-dim": "#c7c6c6",
+            "text-muted": "#8e8e8e",
+            "primary-fixed-dim": "#c6c6c7",
+            "primary-fixed": "#e2e2e2",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed": "#1f1b19",
+            "background": "#131313",
+            "surface-container-low": "#1c1b1b",
+            "inverse-on-surface": "#313030",
+            "tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#4b4643",
+            "on-secondary-fixed": "#1a1c1c",
+            "outline": "#8e9192",
+            "on-primary": "#2f3131",
+            "surface-elevated": "#222222",
+            "on-surface-variant": "#c4c7c8",
+            "on-error": "#690005",
+            "surface-tint": "#c6c6c7",
+            "surface-container-highest": "#353534",
+            "on-tertiary": "#342f2d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-md": ["Manrope"],
+            "body-sm": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "title-sm": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "label-md": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "title-md": ["Manrope"],
+            "title-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-background-main text-text-primary antialiased selection:bg-text-primary selection:text-background-main min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Mobile Viewport Container -->
+<div class="relative w-full max-w-md min-h-[884px] bg-background-main overflow-hidden flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Background: Dimmed & Slightly Blurred Today/Home Task List -->
+<div aria-hidden="true" class="flex-1 flex flex-col opacity-40 blur-[2px] pointer-events-none select-none">
+<!-- TopAppBar (Background Context) -->
+<header class="flex justify-between items-center w-full px-5 h-16 bg-background-main">
+<button class="p-2 rounded-xl text-text-secondary">
+<span class="material-symbols-outlined text-[22px]" data-icon="search">search</span>
+</button>
+<span class="font-title-lg text-title-lg text-text-primary tracking-tight">TODOS</span>
+<button class="p-2 rounded-xl text-text-secondary">
+<span class="material-symbols-outlined text-[22px]" data-icon="account_circle">account_circle</span>
+</button>
+</header>
+<!-- Main Content (Background Context) -->
+<main class="px-5 pt-4 space-y-8">
+<!-- Date & Greeting -->
+<div class="space-y-1">
+<p class="font-label-sm text-label-sm text-text-muted uppercase tracking-widest">TUESDAY, OCT 24</p>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-text-primary">Today</h1>
+</div>
+<!-- Hero Focus Card -->
+<div class="relative bg-background-secondary border border-border-subtle rounded-xl p-6 space-y-5">
+<div class="absolute top-0 right-6 w-px h-8 bg-border-subtle"></div>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-text-primary"></span>
+<span class="font-label-sm text-label-sm text-text-secondary">CURRENT FOCUS</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-text-primary">Finalize Q4 architecture spec</h2>
+<div class="pt-4 border-t border-border-subtle flex items-center justify-between text-text-secondary font-label-md text-label-md">
+<span>Engineering</span>
+<span class="tabular-nums">45m left</span>
+</div>
+</div>
+<!-- Task List -->
+<div class="divide-y divide-border-subtle">
+<div class="min-h-[60px] py-4 flex items-center gap-3.5">
+<div class="w-5 h-5 rounded-lg border border-text-secondary shrink-0"></div>
+<div class="flex-1 min-w-0">
+<p class="font-body-lg text-body-lg text-text-primary truncate">Review monochrome design tokens</p>
+<p class="font-body-sm text-body-sm text-text-muted">Design System · 2:00 PM</p>
+</div>
+</div>
+<div class="min-h-[60px] py-4 flex items-center gap-3.5">
+<div class="w-5 h-5 rounded-lg border border-text-muted shrink-0"></div>
+<div class="flex-1 min-w-0">
+<p class="font-body-lg text-body-lg text-text-primary truncate">Sync with mobile platform lead</p>
+<p class="font-body-sm text-body-sm text-text-muted">Inbox · 4:30 PM</p>
+</div>
+</div>
+<div class="min-h-[60px] py-4 flex items-center gap-3.5">
+<div class="w-5 h-5 rounded-lg bg-text-primary border border-text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[14px] text-background-main" data-icon="check">check</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-lg text-body-lg text-text-muted line-through truncate">Audit typography scale on Android</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Scrim Overlay -->
+<div class="fixed inset-0 max-w-md mx-auto bg-background-main/60 z-40"></div>
+<!-- Foreground: Quick Add Task Floating Bottom Sheet -->
+<section aria-label="Quick Add Task" aria-modal="true" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-50 bg-background-secondary border-t border-x border-border-subtle rounded-t-2xl px-5 pt-3 pb-6 flex flex-col gap-5" role="dialog">
+<!-- Subtle Drag Handle -->
+<div class="w-full flex justify-center pb-1">
+<div class="w-9 h-1 rounded-full bg-border-subtle"></div>
+</div>
+<!-- Task Inputs -->
+<div class="flex flex-col gap-2">
+<!-- 1) Prominent Task Title Input -->
+<input autofocus class="w-full bg-transparent border-0 p-0 font-title-lg text-title-lg text-text-primary placeholder:text-text-muted focus:ring-0 focus:outline-none" id="task-title-input" placeholder="What needs to be done?" type="text">
+<!-- 2) Subtle Secondary Notes Input -->
+<input class="w-full bg-transparent border-0 p-0 font-body-md text-body-md text-text-secondary placeholder:text-text-muted focus:ring-0 focus:outline-none" id="task-notes-input" placeholder="Add notes..." type="text">
+</div>
+<!-- 3) Compact Horizontal Row of Monochrome Quick-Access Pills -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+<!-- Due Date: Today -->
+<button class="chip-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-elevated border border-border-subtle text-text-primary font-label-md text-label-md shrink-0 transition-all duration-150 active:scale-95" data-chip="due-date" type="button">
+<span class="material-symbols-outlined text-[16px] text-text-primary" data-icon="calendar_today">calendar_today</span>
+<span>Today</span>
+</button>
+<!-- Priority: Priority -->
+<button class="chip-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-border-subtle text-text-secondary hover:text-text-primary font-label-md text-label-md shrink-0 transition-all duration-150 active:scale-95" data-chip="priority" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="flag">flag</span>
+<span>Priority</span>
+</button>
+<!-- Project: Inbox with subtle chevron -->
+<button class="chip-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-border-subtle text-text-secondary hover:text-text-primary font-label-md text-label-md shrink-0 transition-all duration-150 active:scale-95" data-chip="project" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="inbox">inbox</span>
+<span>Inbox</span>
+<span class="material-symbols-outlined text-[15px] text-text-muted" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+<!-- Hairline Divider -->
+<div class="h-px w-full bg-border-subtle"></div>
+<!-- 4) Bottom Action Row -->
+<div class="flex items-center justify-between pt-0.5">
+<!-- Left: Understated Full editor expand button -->
+<button class="inline-flex items-center gap-1.5 px-2.5 py-2 -ml-2.5 rounded-xl text-text-secondary hover:text-text-primary hover:bg-surface font-label-lg text-label-lg transition-all duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="expand_content">expand_content</span>
+<span>Full editor</span>
+</button>
+<!-- Right: Crisp, High-Contrast Monochrome Add Task Primary Button -->
+<button class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-text-primary text-background-main font-label-lg text-label-lg transition-all duration-150 active:scale-95 hover:bg-primary-container" id="add-task-btn" type="button">
+          Add Task
+        </button>
+</div>
+</section>
+</div>
+<script>
+    // Subtle monochrome chip toggle interaction
+    document.querySelectorAll('.chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isActive = btn.classList.contains('bg-surface-elevated');
+        if (isActive) {
+          btn.classList.remove('bg-surface-elevated', 'text-text-primary');
+          btn.classList.add('bg-surface', 'text-text-secondary');
+        } else {
+          btn.classList.remove('bg-surface', 'text-text-secondary');
+          btn.classList.add('bg-surface-elevated', 'text-text-primary');
+        }
+      });
+    });
+
+    // Subtle Add Task feedback
+    const addBtn = document.getElementById('add-task-btn');
+    const titleInput = document.getElementById('task-title-input');
+    const notesInput = document.getElementById('task-notes-input');
+
+    addBtn.addEventListener('click', () => {
+      if (titleInput.value.trim() !== '') {
+        addBtn.textContent = 'Added';
+        setTimeout(() => {
+          titleInput.value = '';
+          notesInput.value = '';
+          addBtn.textContent = 'Add Task';
+          titleInput.focus();
+        }, 700);
+      } else {
+        titleInput.focus();
+      }
+    });
+  </script>
+<script src="./prototype-nav.js" data-prototype-nav="true"></script>
+</body></html>

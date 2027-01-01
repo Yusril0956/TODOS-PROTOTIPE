@@ -474,9 +474,9 @@ The repository contains the design specification, prototype launcher/catalog fil
 | `index.html` | Prototype entry/launcher page |
 | `prototype-catalog.html` | Screen library and screen search |
 | `prototype-nav.js` | Shared route mapping and navigation behavior |
-| `todos_todos_*.html` | Exported individual screen prototypes in the current flattened layout |
+| `todos_*.html` | Exported individual screen prototypes in the current flattened layout |
 
-The current export stores screen HTML files directly in the repository root. The filenames currently use the `todos_todos_...` prefix.
+The current export stores screen HTML files directly in the repository root. The filenames currently use the `todos_...` prefix.
 
 ---
 
@@ -498,11 +498,11 @@ http://localhost:8000
 
 You can also open individual screen HTML files directly from the repository root, for example:
 
-- [Home prototype](todos_todos_home_monochrome.html)
-- [Today prototype](todos_todos_today.html)
-- [Projects prototype](todos_todos_projects.html)
-- [Calendar prototype](todos_todos_calendar.html)
-- [More prototype](todos_todos_more.html)
+- [Home prototype](todos_home_monochrome.html)
+- [Today prototype](todos_today.html)
+- [Projects prototype](todos_projects.html)
+- [Calendar prototype](todos_calendar.html)
+- [More prototype](todos_more.html)
 
 ### External resources
 
@@ -549,7 +549,7 @@ For the native Android implementation, Lucide may be adopted as the single prima
 
 ## Current limitations and known structure issue
 
-The screen files are currently flattened into the repository root, but some navigation targets in `index.html`, `prototype-catalog.html`, and `prototype-nav.js` still use the earlier nested-folder format (for example, `todos_home_monochrome/code.html`).
+The screen files are currently flattened into the repository root, but some navigation targets in `index.html`, `prototype-catalog.html`, and `prototype-nav.js` still use the earlier nested-folder format (for example, `todos_home_monochrome.html`).
 
 As a result, the direct root-level screen files are present, but some launcher, catalog, and in-screen navigation links may not resolve until those legacy paths are updated to the current flat filenames.
 

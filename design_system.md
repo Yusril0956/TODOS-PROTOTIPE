@@ -171,9 +171,15 @@ A pure monochrome dark-mode design system for the TODOS Android productivity app
 - **Mobile Container**: `max-w-md mx-auto min-h-screen bg-background-main` (`390px` viewport)
 - **Horizontal Screen Padding**: `px-5` (`20px`) across headers and main content sections
 - **Top App Bar (`<header>`)**: `sticky top-0 z-40 bg-background-main/95 backdrop-blur-md flex justify-between items-center w-full px-5 h-16`
-- **Floating Bottom Navigation (`<nav>`)**: `fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] h-[60px] rounded-[22px] bg-[#111111]/95 backdrop-blur-md border border-[#262626] z-50 px-2 flex items-center justify-between`
-  - Active item: `flex items-center gap-2 bg-[#222222] text-[#F5F5F5] rounded-full px-3.5 py-2`
-  - Inactive item: `flex items-center justify-center text-[#A0A0A0] hover:text-[#F5F5F5] px-3 py-2 rounded-full`
+- **Floating Bottom Navigation (`<nav>`)**: `fixed bottom-4 left-1/2 -translate-x-1/2 w-[min(calc(100%-32px),358px)] h-[60px] rounded-[22px] bg-[#111111]/96 backdrop-blur-md border border-[#262626] z-50 px-1.5 grid-cols-6`
+  - Active item: spans two grid tracks and shows its outline icon plus label inside `bg-[#222222]`, `text-[#F5F5F5]`, and a full capsule radius.
+  - Inactive item: spans one grid track and shows a centered outline icon in `#A0A0A0`; no label is displayed.
+
+## Shared Prototype Navigation
+
+The web prototype uses one shared navigation renderer in `prototype-nav.js`. Every screen that contains the primary navigation loads this script from the repository root using `./prototype-nav.js`; individual screens must not define their own primary navigation behavior. The shared dock is centered against the viewport, uses a fixed 60px height and a six-track grid, and gives the selected tab two tracks so its icon and label fit without shifting the inactive items. Inactive items remain icon-only and centered. The selected tab is preserved while navigating into related feature screens. The five primary tabs are Home, Today, Projects, Calendar, and More.
+
+The five primary screens also share the same 64px app-bar height, horizontal padding, brand/section typography, and action-button sizing. Secondary screens retain their own page-specific title and back-button content while following the same sticky app-bar surface treatment when applicable.
 
 ## Shapes & Elevation
 - **Cards & Containers**: `bg-surface border border-border-subtle rounded-xl` (`12px` radius)

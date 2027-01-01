@@ -1,0 +1,297 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TODOS — Dialogs: Confirmations &amp; Warnings</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#131313",
+            "on-secondary-container": "#b8b8b8",
+            "secondary-container": "#484949",
+            "on-error": "#690005",
+            "surface-bright": "#3a3939",
+            "tertiary-container": "#eae1dd",
+            "tertiary-fixed": "#eae1dd",
+            "background-main": "#090909",
+            "on-tertiary-fixed": "#1f1b19",
+            "surface-container": "#201f1f",
+            "on-secondary-fixed-variant": "#464747",
+            "surface-variant": "#353534",
+            "on-primary-fixed-variant": "#454747",
+            "text-primary": "#F5F5F5",
+            "on-background": "#e5e2e1",
+            "border": "#262626",
+            "border-subtle": "#303030",
+            "on-primary-container": "#636565",
+            "background-secondary": "#111111",
+            "on-tertiary-container": "#696360",
+            "on-primary": "#2f3131",
+            "outline": "#8e9192",
+            "on-tertiary": "#342f2d",
+            "tertiary": "#ffffff",
+            "text-secondary": "#A0A0A0",
+            "surface-container-low": "#1c1b1b",
+            "on-tertiary-fixed-variant": "#4b4643",
+            "on-error-container": "#ffdad6",
+            "secondary-fixed": "#e3e2e2",
+            "error": "#ffb4ab",
+            "surface-tint": "#c6c6c7",
+            "on-surface-variant": "#c4c7c8",
+            "primary-fixed-dim": "#c6c6c7",
+            "inverse-surface": "#e5e2e1",
+            "primary": "#ffffff",
+            "secondary": "#c7c6c6",
+            "surface-elevated": "#222222",
+            "surface-container-highest": "#353534",
+            "primary-container": "#e2e2e2",
+            "error-container": "#93000a",
+            "on-secondary": "#2f3131",
+            "on-secondary-fixed": "#1a1c1c",
+            "surface-container-lowest": "#0e0e0e",
+            "on-primary-fixed": "#1a1c1c",
+            "background": "#131313",
+            "secondary-fixed-dim": "#c7c6c6",
+            "text-muted": "#8e8e8e",
+            "inverse-primary": "#5d5f5f",
+            "on-surface": "#e5e2e1",
+            "surface-container-high": "#2a2a2a",
+            "tertiary-fixed-dim": "#cec5c1",
+            "surface": "#191919",
+            "inverse-on-surface": "#313030",
+            "primary-fixed": "#e2e2e2",
+            "outline-variant": "#444748"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Manrope"],
+            "title-md": ["Manrope"],
+            "body-sm": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "title-lg": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "body-md": ["Manrope"],
+            "label-md": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "title-sm": ["Manrope"],
+            "display-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-background-main text-text-primary antialiased selection:bg-text-primary selection:text-background-main">
+<div class="max-w-md mx-auto min-h-[884px] px-5 py-8 pb-16" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Header -->
+<header class="pb-6 border-b border-border-subtle">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-secondary">TODOS / UI LIBRARY</span>
+<span class="font-label-sm text-label-sm text-text-muted">ANDROID</span>
+</div>
+<h1 class="font-headline-sm text-headline-sm text-text-primary mt-2">Dialogs — Confirmations &amp; Warnings</h1>
+<p class="font-body-md text-body-md text-text-secondary mt-1.5">
+        Compact monochromatic modal patterns with 1px hairline borders and high-contrast action pairs.
+      </p>
+</header>
+<!-- Dialogs Stack -->
+<main class="mt-8 space-y-8">
+<!-- 01 / DELETE TASK CONFIRMATION -->
+<section>
+<h2 class="font-label-sm text-label-sm text-text-secondary mb-3">01 / DELETE TASK CONFIRMATION</h2>
+<div aria-labelledby="dialog-01-title" class="bg-surface border border-border-subtle rounded-xl p-5" role="dialog">
+<h3 class="font-title-md text-title-md text-text-primary" id="dialog-01-title">Delete task?</h3>
+<p class="font-body-md text-body-md text-text-secondary mt-2">
+            This task will be permanently removed from your list. This action cannot be undone.
+          </p>
+<div class="flex items-center justify-end gap-3 mt-6">
+<button class="px-4 py-2 rounded-xl border border-border-subtle text-text-primary font-label-lg text-label-lg hover:bg-surface-container active:scale-95 transition-all duration-150" data-action="Cancel" type="button">
+              Cancel
+            </button>
+<button class="px-4 py-2 rounded-xl bg-text-primary text-background-main font-label-lg text-label-lg hover:bg-primary-container active:scale-95 transition-all duration-150" data-action="Delete" type="button">
+              Delete
+            </button>
+</div>
+</div>
+</section>
+<!-- 02 / DELETE PROJECT CONFIRMATION -->
+<section>
+<h2 class="font-label-sm text-label-sm text-text-secondary mb-3">02 / DELETE PROJECT CONFIRMATION</h2>
+<div aria-labelledby="dialog-02-title" class="bg-surface border border-border-subtle rounded-xl p-5" role="dialog">
+<h3 class="font-title-md text-title-md text-text-primary" id="dialog-02-title">Delete project?</h3>
+<p class="font-body-md text-body-md text-text-secondary mt-2">
+            All tasks inside this project will be permanently removed. This action cannot be undone.
+          </p>
+<div class="flex items-center justify-end gap-3 mt-6">
+<button class="px-4 py-2 rounded-xl border border-border-subtle text-text-primary font-label-lg text-label-lg hover:bg-surface-container active:scale-95 transition-all duration-150" data-action="Cancel" type="button">
+              Cancel
+            </button>
+<button class="px-4 py-2 rounded-xl bg-text-primary text-background-main font-label-lg text-label-lg hover:bg-primary-container active:scale-95 transition-all duration-150" data-action="Delete Project" type="button">
+              Delete Project
+            </button>
+</div>
+</div>
+</section>
+<!-- 03 / ARCHIVE CONFIRMATION -->
+<section>
+<h2 class="font-label-sm text-label-sm text-text-secondary mb-3">03 / ARCHIVE CONFIRMATION</h2>
+<div aria-labelledby="dialog-03-title" class="bg-surface border border-border-subtle rounded-xl p-5" role="dialog">
+<h3 class="font-title-md text-title-md text-text-primary" id="dialog-03-title">Archive project?</h3>
+<p class="font-body-md text-body-md text-text-secondary mt-2">
+            Archived projects are hidden from your active workspace and can be restored anytime.
+          </p>
+<div class="flex items-center justify-end gap-3 mt-6">
+<button class="px-4 py-2 rounded-xl border border-border-subtle text-text-primary font-label-lg text-label-lg hover:bg-surface-container active:scale-95 transition-all duration-150" data-action="Cancel" type="button">
+              Cancel
+            </button>
+<button class="px-4 py-2 rounded-xl bg-text-primary text-background-main font-label-lg text-label-lg hover:bg-primary-container active:scale-95 transition-all duration-150" data-action="Archive" type="button">
+              Archive
+            </button>
+</div>
+</div>
+</section>
+<!-- 04 / DISCARD UNSAVED CHANGES -->
+<section>
+<h2 class="font-label-sm text-label-sm text-text-secondary mb-3">04 / DISCARD UNSAVED CHANGES</h2>
+<div aria-labelledby="dialog-04-title" class="bg-surface border border-border-subtle rounded-xl p-5" role="dialog">
+<h3 class="font-title-md text-title-md text-text-primary" id="dialog-04-title">Discard changes?</h3>
+<p class="font-body-md text-body-md text-text-secondary mt-2">
+            Your recent edits have not been saved and will be lost if you discard them now.
+          </p>
+<div class="flex items-center justify-end gap-3 mt-6">
+<button class="px-4 py-2 rounded-xl border border-border-subtle text-text-primary font-label-lg text-label-lg hover:bg-surface-container active:scale-95 transition-all duration-150" data-action="Keep Editing" type="button">
+              Keep Editing
+            </button>
+<button class="px-4 py-2 rounded-xl bg-text-primary text-background-main font-label-lg text-label-lg hover:bg-primary-container active:scale-95 transition-all duration-150" data-action="Discard" type="button">
+              Discard
+            </button>
+</div>
+</div>
+</section>
+<!-- 05 / CLEAR ALL NOTIFICATIONS -->
+<section>
+<h2 class="font-label-sm text-label-sm text-text-secondary mb-3">05 / CLEAR ALL NOTIFICATIONS</h2>
+<div aria-labelledby="dialog-05-title" class="bg-surface border border-border-subtle rounded-xl p-5" role="dialog">
+<h3 class="font-title-md text-title-md text-text-primary" id="dialog-05-title">Clear all notifications?</h3>
+<p class="font-body-md text-body-md text-text-secondary mt-2">
+            All unread reminders and activity updates will be cleared from your inbox.
+          </p>
+<div class="flex items-center justify-end gap-3 mt-6">
+<button class="px-4 py-2 rounded-xl border border-border-subtle text-text-primary font-label-lg text-label-lg hover:bg-surface-container active:scale-95 transition-all duration-150" data-action="Cancel" type="button">
+              Cancel
+            </button>
+<button class="px-4 py-2 rounded-xl bg-text-primary text-background-main font-label-lg text-label-lg hover:bg-primary-container active:scale-95 transition-all duration-150" data-action="Clear All" type="button">
+              Clear All
+            </button>
+</div>
+</div>
+</section>
+<!-- 06 / PERMISSION EXPLANATION -->
+<section>
+<h2 class="font-label-sm text-label-sm text-text-secondary mb-3">06 / PERMISSION EXPLANATION</h2>
+<div aria-labelledby="dialog-06-title" class="bg-surface border border-border-subtle rounded-xl p-5" role="dialog">
+<h3 class="font-title-md text-title-md text-text-primary" id="dialog-06-title">Enable notifications?</h3>
+<p class="font-body-md text-body-md text-text-secondary mt-2">
+            Receive timely task reminders and due-date alerts so you never miss an important deadline.
+          </p>
+<div class="flex items-center justify-end gap-3 mt-6">
+<button class="px-4 py-2 rounded-xl border border-border-subtle text-text-primary font-label-lg text-label-lg hover:bg-surface-container active:scale-95 transition-all duration-150" data-action="Not Now" type="button">
+              Not Now
+            </button>
+<button class="px-4 py-2 rounded-xl bg-text-primary text-background-main font-label-lg text-label-lg hover:bg-primary-container active:scale-95 transition-all duration-150" data-action="Allow" type="button">
+              Allow
+            </button>
+</div>
+</div>
+</section>
+<!-- 07 / UNSAVED CHANGES WARNING -->
+<section>
+<h2 class="font-label-sm text-label-sm text-text-secondary mb-3">07 / UNSAVED CHANGES WARNING</h2>
+<div aria-labelledby="dialog-07-title" class="bg-surface border border-border-subtle rounded-xl p-5" role="dialog">
+<h3 class="font-title-md text-title-md text-text-primary" id="dialog-07-title">Unsaved changes</h3>
+<p class="font-body-md text-body-md text-text-secondary mt-2">
+            You have unsaved changes. Are you sure you want to navigate away before saving?
+          </p>
+<div class="flex items-center justify-end gap-3 mt-6">
+<button class="px-4 py-2 rounded-xl border border-border-subtle text-text-primary font-label-lg text-label-lg hover:bg-surface-container active:scale-95 transition-all duration-150" data-action="Cancel" type="button">
+              Cancel
+            </button>
+<button class="px-4 py-2 rounded-xl bg-text-primary text-background-main font-label-lg text-label-lg hover:bg-primary-container active:scale-95 transition-all duration-150" data-action="Leave" type="button">
+              Leave
+            </button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Minimal Feedback Toast -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-surface-elevated border border-border-subtle text-text-primary px-4 py-2 rounded-xl font-label-md text-label-md opacity-0 pointer-events-none transition-opacity duration-200" id="action-toast">
+    Action triggered
+  </div>
+<script>
+    const toast = document.getElementById('action-toast');
+    let toastTimeout;
+
+    document.querySelectorAll('button[data-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const action = btn.getAttribute('data-action');
+        toast.textContent = `Action: ${action}`;
+        toast.classList.remove('opacity-0');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('opacity-0');
+        }, 1600);
+      });
+    });
+  </script>
+<script src="./prototype-nav.js" data-prototype-nav="true"></script>
+</body></html>

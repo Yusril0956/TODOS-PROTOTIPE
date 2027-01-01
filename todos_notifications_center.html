@@ -1,0 +1,471 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TODOS — Notifications Center</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#e5e2e1",
+            "on-primary-fixed-variant": "#454747",
+            "secondary-fixed-dim": "#c7c6c6",
+            "on-tertiary": "#342f2d",
+            "primary-fixed": "#e2e2e2",
+            "surface-container": "#201f1f",
+            "on-surface": "#e5e2e1",
+            "background-main": "#090909",
+            "surface-bright": "#3a3939",
+            "surface-dim": "#131313",
+            "surface": "#191919",
+            "text-secondary": "#A0A0A0",
+            "error": "#ffb4ab",
+            "surface-container-lowest": "#0e0e0e",
+            "tertiary-container": "#eae1dd",
+            "on-error": "#690005",
+            "on-tertiary-fixed-variant": "#4b4643",
+            "on-error-container": "#ffdad6",
+            "surface-container-low": "#1c1b1b",
+            "secondary": "#c7c6c6",
+            "surface-elevated": "#222222",
+            "on-secondary-fixed-variant": "#464747",
+            "text-muted": "#8e8e8e",
+            "background-secondary": "#111111",
+            "on-secondary-container": "#b8b8b8",
+            "on-primary-fixed": "#1a1c1c",
+            "on-tertiary-fixed": "#1f1b19",
+            "text-primary": "#F5F5F5",
+            "primary": "#ffffff",
+            "on-secondary": "#2f3131",
+            "on-tertiary-container": "#696360",
+            "primary-fixed-dim": "#c6c6c7",
+            "on-background": "#e5e2e1",
+            "border": "#262626",
+            "border-subtle": "#303030",
+            "background": "#131313",
+            "secondary-fixed": "#e3e2e2",
+            "surface-container-highest": "#353534",
+            "outline": "#8e9192",
+            "tertiary-fixed-dim": "#cec5c1",
+            "tertiary-fixed": "#eae1dd",
+            "on-surface-variant": "#c4c7c8",
+            "tertiary": "#ffffff",
+            "secondary-container": "#484949",
+            "on-secondary-fixed": "#1a1c1c",
+            "surface-tint": "#c6c6c7",
+            "inverse-on-surface": "#313030",
+            "on-primary-container": "#636565",
+            "on-primary": "#2f3131",
+            "primary-container": "#e2e2e2",
+            "surface-variant": "#353534",
+            "inverse-primary": "#5d5f5f",
+            "error-container": "#93000a",
+            "outline-variant": "#444748",
+            "surface-container-high": "#2a2a2a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "title-lg": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "label-md": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "body-md": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "title-sm": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "body-sm": ["Manrope"],
+            "title-md": ["Manrope"]
+          },
+          "fontSize": {
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-background-main text-text-primary antialiased selection:bg-surface-elevated selection:text-text-primary min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+<div class="w-full max-w-md min-h-[884px] bg-background-main flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Top Header -->
+<header class="sticky top-0 z-30 bg-background-main/95 backdrop-blur-md border-b border-border-subtle px-5 pt-4 pb-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<button aria-label="Go back" class="p-2 -ml-2 rounded-xl text-text-secondary hover:bg-surface hover:text-text-primary active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[20px] leading-none" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-title-lg text-title-lg text-text-primary tracking-tight truncate">Notifications</h1>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-elevated border border-border-subtle font-label-sm text-label-sm text-text-primary whitespace-nowrap" id="unread-pill">
+            3 unread
+          </span>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button class="px-2.5 py-1.5 rounded-lg font-label-md text-label-md text-text-secondary hover:text-text-primary hover:bg-surface active:scale-95 transition-all duration-150" id="mark-all-read-btn" type="button">
+            Mark all read
+          </button>
+<button aria-label="Notification settings" class="p-2 -mr-2 rounded-xl text-text-secondary hover:bg-surface hover:text-text-primary active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[20px] leading-none" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+<!-- Subtle Action Row -->
+<div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-border-subtle/60">
+<span class="font-body-sm text-body-sm text-text-muted">Activity &amp; reminders</span>
+<button class="font-label-md text-label-md text-text-muted hover:text-text-primary transition-colors duration-150" id="clear-all-btn" type="button">
+          Clear all
+        </button>
+</div>
+</header>
+<!-- Main Chronological Feed -->
+<main class="flex-1 px-5 py-6 space-y-8 pb-16" id="notifications-feed">
+<!-- Group 1: TODAY -->
+<section aria-labelledby="group-today" class="notification-group">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-label-sm text-label-sm text-text-muted tracking-wider" id="group-today">TODAY</h2>
+</div>
+<div class="divide-y divide-border-subtle border-t border-b border-border-subtle">
+<!-- Unread 1 -->
+<article class="notification-row group relative flex items-start gap-3.5 py-4 bg-background-secondary/60 -mx-5 px-5 transition-colors duration-150 hover:bg-surface/60 cursor-pointer" data-unread="true">
+<div class="mt-0.5 flex items-center justify-center w-8 h-8 rounded-lg bg-surface border border-border-subtle text-text-primary shrink-0">
+<span class="material-symbols-outlined text-[18px] leading-none" data-icon="schedule">schedule</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<span class="unread-dot w-1.5 h-1.5 rounded-full bg-text-primary shrink-0"></span>
+<h3 class="row-title font-title-sm text-title-sm text-text-primary truncate">Task due soon</h3>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted shrink-0">10m ago</span>
+</div>
+<p class="row-desc font-body-md text-body-md text-text-secondary mt-0.5 leading-snug">
+                Finalize Q4 Product Roadmap · Due today at 4:00 PM
+              </p>
+</div>
+<button aria-label="Dismiss notification" class="dismiss-btn opacity-60 sm:opacity-0 group-hover:opacity-100 p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-all duration-150 shrink-0" type="button">
+<span class="material-symbols-outlined text-[16px] leading-none" data-icon="close">close</span>
+</button>
+</article>
+<!-- Unread 2 -->
+<article class="notification-row group relative flex items-start gap-3.5 py-4 bg-background-secondary/60 -mx-5 px-5 transition-colors duration-150 hover:bg-surface/60 cursor-pointer" data-unread="true">
+<div class="mt-0.5 flex items-center justify-center w-8 h-8 rounded-lg bg-surface border border-border-subtle text-text-primary shrink-0">
+<span class="material-symbols-outlined text-[18px] leading-none" data-icon="timer">timer</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<span class="unread-dot w-1.5 h-1.5 rounded-full bg-text-primary shrink-0"></span>
+<h3 class="row-title font-title-sm text-title-sm text-text-primary truncate">Focus session completed</h3>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted shrink-0">1h ago</span>
+</div>
+<p class="row-desc font-body-md text-body-md text-text-secondary mt-0.5 leading-snug">
+                Deep Work · 25m session logged
+              </p>
+</div>
+<button aria-label="Dismiss notification" class="dismiss-btn opacity-60 sm:opacity-0 group-hover:opacity-100 p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-all duration-150 shrink-0" type="button">
+<span class="material-symbols-outlined text-[16px] leading-none" data-icon="close">close</span>
+</button>
+</article>
+<!-- Unread 3 -->
+<article class="notification-row group relative flex items-start gap-3.5 py-4 bg-background-secondary/60 -mx-5 px-5 transition-colors duration-150 hover:bg-surface/60 cursor-pointer" data-unread="true">
+<div class="mt-0.5 flex items-center justify-center w-8 h-8 rounded-lg bg-surface border border-border-subtle text-text-primary shrink-0">
+<span class="material-symbols-outlined text-[18px] leading-none" data-icon="event_busy">event_busy</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<span class="unread-dot w-1.5 h-1.5 rounded-full bg-text-primary shrink-0"></span>
+<h3 class="row-title font-title-sm text-title-sm text-text-primary truncate">Overdue task</h3>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted shrink-0">3h ago</span>
+</div>
+<p class="row-desc font-body-md text-body-md text-text-secondary mt-0.5 leading-snug">
+                Submit Q3 security audit · Overdue by 1 day
+              </p>
+</div>
+<button aria-label="Dismiss notification" class="dismiss-btn opacity-60 sm:opacity-0 group-hover:opacity-100 p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-all duration-150 shrink-0" type="button">
+<span class="material-symbols-outlined text-[16px] leading-none" data-icon="close">close</span>
+</button>
+</article>
+<!-- Read 4 -->
+<article class="notification-row group relative flex items-start gap-3.5 py-4 -mx-5 px-5 transition-colors duration-150 hover:bg-surface/40" data-unread="false">
+<div class="mt-0.5 flex items-center justify-center w-8 h-8 rounded-lg bg-background-secondary border border-border-subtle text-text-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px] leading-none" data-icon="notifications">notifications</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="row-title font-title-sm text-title-sm text-text-secondary truncate">Focus reminder</h3>
+<span class="font-body-sm text-body-sm text-text-muted shrink-0">5h ago</span>
+</div>
+<p class="row-desc font-body-md text-body-md text-text-muted mt-0.5 leading-snug">
+                Daily planning nudge · Set today&#39;s priorities
+              </p>
+</div>
+<button aria-label="Dismiss notification" class="dismiss-btn opacity-60 sm:opacity-0 group-hover:opacity-100 p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-all duration-150 shrink-0" type="button">
+<span class="material-symbols-outlined text-[16px] leading-none" data-icon="close">close</span>
+</button>
+</article>
+</div>
+</section>
+<!-- Group 2: YESTERDAY -->
+<section aria-labelledby="group-yesterday" class="notification-group">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-label-sm text-label-sm text-text-muted tracking-wider" id="group-yesterday">YESTERDAY</h2>
+</div>
+<div class="divide-y divide-border-subtle border-t border-b border-border-subtle">
+<!-- Read 1 -->
+<article class="notification-row group relative flex items-start gap-3.5 py-4 -mx-5 px-5 transition-colors duration-150 hover:bg-surface/40" data-unread="false">
+<div class="mt-0.5 flex items-center justify-center w-8 h-8 rounded-lg bg-background-secondary border border-border-subtle text-text-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px] leading-none" data-icon="folder">folder</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="row-title font-title-sm text-title-sm text-text-secondary truncate">Project milestone</h3>
+<span class="font-body-sm text-body-sm text-text-muted shrink-0">Yesterday, 6:15 PM</span>
+</div>
+<p class="row-desc font-body-md text-body-md text-text-muted mt-0.5 leading-snug">
+                Mobile Design System · 90% complete (1 task left)
+              </p>
+</div>
+<button aria-label="Dismiss notification" class="dismiss-btn opacity-60 sm:opacity-0 group-hover:opacity-100 p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-all duration-150 shrink-0" type="button">
+<span class="material-symbols-outlined text-[16px] leading-none" data-icon="close">close</span>
+</button>
+</article>
+<!-- Read 2 -->
+<article class="notification-row group relative flex items-start gap-3.5 py-4 -mx-5 px-5 transition-colors duration-150 hover:bg-surface/40" data-unread="false">
+<div class="mt-0.5 flex items-center justify-center w-8 h-8 rounded-lg bg-background-secondary border border-border-subtle text-text-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px] leading-none" data-icon="coffee">coffee</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="row-title font-title-sm text-title-sm text-text-secondary truncate">Break completed</h3>
+<span class="font-body-sm text-body-sm text-text-muted shrink-0">Yesterday, 2:30 PM</span>
+</div>
+<p class="row-desc font-body-md text-body-md text-text-muted mt-0.5 leading-snug">
+                5m short break finished · Ready to resume
+              </p>
+</div>
+<button aria-label="Dismiss notification" class="dismiss-btn opacity-60 sm:opacity-0 group-hover:opacity-100 p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-all duration-150 shrink-0" type="button">
+<span class="material-symbols-outlined text-[16px] leading-none" data-icon="close">close</span>
+</button>
+</article>
+<!-- Read 3 -->
+<article class="notification-row group relative flex items-start gap-3.5 py-4 -mx-5 px-5 transition-colors duration-150 hover:bg-surface/40" data-unread="false">
+<div class="mt-0.5 flex items-center justify-center w-8 h-8 rounded-lg bg-background-secondary border border-border-subtle text-text-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px] leading-none" data-icon="verified_user">verified_user</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="row-title font-title-sm text-title-sm text-text-secondary truncate">Backup completed</h3>
+<span class="font-body-sm text-body-sm text-text-muted shrink-0">Yesterday, 9:15 AM</span>
+</div>
+<p class="row-desc font-body-md text-body-md text-text-muted mt-0.5 leading-snug">
+                Local backup saved · 14.2 MB encrypted on-device
+              </p>
+</div>
+<button aria-label="Dismiss notification" class="dismiss-btn opacity-60 sm:opacity-0 group-hover:opacity-100 p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-all duration-150 shrink-0" type="button">
+<span class="material-symbols-outlined text-[16px] leading-none" data-icon="close">close</span>
+</button>
+</article>
+</div>
+</section>
+<!-- Group 3: EARLIER -->
+<section aria-labelledby="group-earlier" class="notification-group">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-label-sm text-label-sm text-text-muted tracking-wider" id="group-earlier">EARLIER</h2>
+</div>
+<div class="divide-y divide-border-subtle border-t border-b border-border-subtle">
+<!-- Read 1 -->
+<article class="notification-row group relative flex items-start gap-3.5 py-4 -mx-5 px-5 transition-colors duration-150 hover:bg-surface/40" data-unread="false">
+<div class="mt-0.5 flex items-center justify-center w-8 h-8 rounded-lg bg-background-secondary border border-border-subtle text-text-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px] leading-none" data-icon="folder">folder</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="row-title font-title-sm text-title-sm text-text-secondary truncate">Project deadline approaching</h3>
+<span class="font-body-sm text-body-sm text-text-muted shrink-0">Oct 20</span>
+</div>
+<p class="row-desc font-body-md text-body-md text-text-muted mt-0.5 leading-snug">
+                Core Platform · 3 tasks remaining before Friday
+              </p>
+</div>
+<button aria-label="Dismiss notification" class="dismiss-btn opacity-60 sm:opacity-0 group-hover:opacity-100 p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-all duration-150 shrink-0" type="button">
+<span class="material-symbols-outlined text-[16px] leading-none" data-icon="close">close</span>
+</button>
+</article>
+<!-- Read 2 -->
+<article class="notification-row group relative flex items-start gap-3.5 py-4 -mx-5 px-5 transition-colors duration-150 hover:bg-surface/40" data-unread="false">
+<div class="mt-0.5 flex items-center justify-center w-8 h-8 rounded-lg bg-background-secondary border border-border-subtle text-text-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px] leading-none" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="row-title font-title-sm text-title-sm text-text-secondary truncate">TODOS v2.4.0</h3>
+<span class="font-body-sm text-body-sm text-text-muted shrink-0">Oct 18</span>
+</div>
+<p class="row-desc font-body-md text-body-md text-text-muted mt-0.5 leading-snug">
+                Release notes &amp; performance improvements available
+              </p>
+</div>
+<button aria-label="Dismiss notification" class="dismiss-btn opacity-60 sm:opacity-0 group-hover:opacity-100 p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-all duration-150 shrink-0" type="button">
+<span class="material-symbols-outlined text-[16px] leading-none" data-icon="close">close</span>
+</button>
+</article>
+</div>
+</section>
+<!-- Empty State (hidden by default) -->
+<div class="hidden py-20 text-center flex-col items-center justify-center" id="empty-state">
+<div class="w-12 h-12 rounded-xl bg-background-secondary border border-border-subtle flex items-center justify-center text-text-muted mb-4">
+<span class="material-symbols-outlined text-[24px] leading-none" data-icon="notifications_off">notifications_off</span>
+</div>
+<p class="font-title-md text-title-md text-text-primary">All caught up</p>
+<p class="font-body-md text-body-md text-text-muted mt-1">No new notifications at the moment.</p>
+</div>
+</main>
+</div>
+<script>
+    (function () {
+      const unreadPill = document.getElementById('unread-pill');
+      const markAllReadBtn = document.getElementById('mark-all-read-btn');
+      const clearAllBtn = document.getElementById('clear-all-btn');
+      const emptyState = document.getElementById('empty-state');
+
+      function updateUnreadCount() {
+        const unreadRows = document.querySelectorAll('.notification-row[data-unread="true"]');
+        const count = unreadRows.length;
+        if (count === 0) {
+          unreadPill.textContent = '0 unread';
+          unreadPill.classList.add('text-text-muted', 'bg-background-secondary');
+          unreadPill.classList.remove('text-text-primary', 'bg-surface-elevated');
+        } else {
+          unreadPill.textContent = count + ' unread';
+        }
+      }
+
+      function markRowAsRead(row) {
+        if (row.getAttribute('data-unread') !== 'true') return;
+        row.setAttribute('data-unread', 'false');
+        row.classList.remove('bg-background-secondary/60', 'cursor-pointer');
+        const dot = row.querySelector('.unread-dot');
+        if (dot) dot.remove();
+
+        const title = row.querySelector('.row-title');
+        if (title) {
+          title.classList.remove('text-text-primary');
+          title.classList.add('text-text-secondary');
+        }
+
+        const desc = row.querySelector('.row-desc');
+        if (desc) {
+          desc.classList.remove('text-text-secondary');
+          desc.classList.add('text-text-muted');
+        }
+
+        const iconBox = row.querySelector('div');
+        if (iconBox) {
+          iconBox.classList.remove('bg-surface', 'text-text-primary');
+          iconBox.classList.add('bg-background-secondary', 'text-text-secondary');
+        }
+      }
+
+      function checkEmptyGroups() {
+        const groups = document.querySelectorAll('.notification-group');
+        let visibleGroups = 0;
+        groups.forEach(group => {
+          const rows = group.querySelectorAll('.notification-row');
+          if (rows.length === 0) {
+            group.classList.add('hidden');
+          } else {
+            visibleGroups++;
+          }
+        });
+        if (visibleGroups === 0) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+        }
+      }
+
+      document.querySelectorAll('.notification-row').forEach(row => {
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('.dismiss-btn')) return;
+          markRowAsRead(row);
+          updateUnreadCount();
+        });
+      });
+
+      document.querySelectorAll('.dismiss-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const row = btn.closest('.notification-row');
+          if (row) {
+            row.remove();
+            updateUnreadCount();
+            checkEmptyGroups();
+          }
+        });
+      });
+
+      markAllReadBtn.addEventListener('click', () => {
+        document.querySelectorAll('.notification-row[data-unread="true"]').forEach(markRowAsRead);
+        updateUnreadCount();
+      });
+
+      clearAllBtn.addEventListener('click', () => {
+        document.querySelectorAll('.notification-row').forEach(row => row.remove());
+        updateUnreadCount();
+        checkEmptyGroups();
+      });
+    })();
+  </script>
+<script src="./prototype-nav.js" data-prototype-nav="true"></script>
+</body></html>

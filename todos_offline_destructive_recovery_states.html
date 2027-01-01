@@ -1,0 +1,353 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TODOS — Offline, Destructive &amp; Recovery States</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#2f3131",
+            "outline": "#8e9192",
+            "on-surface": "#e5e2e1",
+            "on-primary-fixed-variant": "#454747",
+            "inverse-on-surface": "#313030",
+            "surface-container-highest": "#353534",
+            "on-tertiary-fixed-variant": "#4b4643",
+            "tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#cec5c1",
+            "on-error-container": "#ffdad6",
+            "on-surface-variant": "#c4c7c8",
+            "on-error": "#690005",
+            "surface-variant": "#353534",
+            "text-secondary": "#A0A0A0",
+            "secondary-fixed-dim": "#c7c6c6",
+            "on-secondary-fixed": "#1a1c1c",
+            "secondary-container": "#484949",
+            "on-secondary": "#2f3131",
+            "on-tertiary-fixed": "#1f1b19",
+            "surface-container-lowest": "#0e0e0e",
+            "on-tertiary": "#342f2d",
+            "surface-container-low": "#1c1b1b",
+            "on-secondary-fixed-variant": "#464747",
+            "text-muted": "#8e8e8e",
+            "surface-container": "#201f1f",
+            "surface-bright": "#3a3939",
+            "border": "#262626",
+            "border-subtle": "#303030",
+            "surface-tint": "#c6c6c7",
+            "inverse-primary": "#5d5f5f",
+            "on-secondary-container": "#b8b8b8",
+            "secondary-fixed": "#e3e2e2",
+            "inverse-surface": "#e5e2e1",
+            "on-primary-fixed": "#1a1c1c",
+            "primary-fixed-dim": "#c6c6c7",
+            "on-background": "#e5e2e1",
+            "secondary": "#c7c6c6",
+            "outline-variant": "#444748",
+            "surface-container-high": "#2a2a2a",
+            "primary-fixed": "#e2e2e2",
+            "on-tertiary-container": "#696360",
+            "error": "#ffb4ab",
+            "surface": "#191919",
+            "surface-elevated": "#222222",
+            "error-container": "#93000a",
+            "tertiary-container": "#eae1dd",
+            "background": "#131313",
+            "surface-dim": "#131313",
+            "tertiary-fixed": "#eae1dd",
+            "on-primary-container": "#636565",
+            "background-main": "#090909",
+            "background-secondary": "#111111",
+            "text-primary": "#F5F5F5",
+            "primary-container": "#e2e2e2",
+            "primary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "title-lg": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "title-md": ["Manrope"],
+            "body-sm": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "title-sm": ["Manrope"],
+            "label-md": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "body-md": ["Manrope"]
+          },
+          "fontSize": {
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: #090909;
+      color: #F5F5F5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-background-main text-text-primary min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-background-main/95 backdrop-blur-md">
+<div class="max-w-md mx-auto flex justify-between items-center w-full px-4 h-16">
+<button aria-label="Search" class="p-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">search</span>
+</button>
+<h1 class="font-title-lg text-title-lg font-extrabold text-on-surface dark:text-on-surface tracking-tight">TODOS</h1>
+<button aria-label="Account" class="p-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-md mx-auto px-5 pt-6 pb-32 space-y-10">
+<!-- Page Title -->
+<section class="space-y-2">
+<p class="font-label-sm text-label-sm text-text-muted tracking-wider">SYSTEM STATES</p>
+<h2 class="font-headline-lg-mobile text-headline-lg text-text-primary">Offline, Destructive &amp; Recovery States</h2>
+</section>
+<!-- SECTION 01 / OFFLINE & CONNECTIVITY -->
+<section class="space-y-4">
+<div class="flex items-center justify-between gap-3">
+<h3 class="font-label-sm text-label-sm text-text-secondary tracking-wider">SECTION 01 / OFFLINE &amp; CONNECTIVITY</h3>
+<!-- Compact Connectivity Status Pill -->
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-border-subtle">
+<span class="w-1.5 h-1.5 rounded-full bg-text-secondary"></span>
+<span class="font-label-sm text-label-sm text-text-secondary">Offline · Local</span>
+</div>
+</div>
+<!-- Non-blocking Offline Banner -->
+<div class="bg-background-secondary border border-border-subtle rounded-xl p-4 flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-text-secondary shrink-0 mt-0.5">cloud_off</span>
+<p class="font-body-md text-body-md text-text-primary">
+          Offline mode — Local tasks &amp; focus remain available. Changes saved on-device.
+        </p>
+</div>
+<!-- Functional Local Task List -->
+<div class="bg-background-secondary border border-border-subtle rounded-xl overflow-hidden divide-y divide-border-subtle">
+<!-- Task 1 (Featured / Local) -->
+<div class="task-row min-h-[60px] px-4 py-4 flex items-center justify-between gap-3 bg-background-secondary/60 cursor-pointer transition-colors hover:bg-surface/40" onclick="toggleTask(this)">
+<div class="flex items-center gap-3 min-w-0">
+<button aria-label="Toggle task" class="task-checkbox w-5 h-5 rounded-lg border border-text-secondary flex items-center justify-center shrink-0 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px] text-background-main hidden">check</span>
+</button>
+<div class="min-w-0">
+<p class="task-title font-body-md text-body-md text-text-primary truncate">Finalize Q3 architecture notes</p>
+<p class="font-body-sm text-body-sm text-text-muted">Saved on-device · 2m ago</p>
+</div>
+</div>
+<span class="w-1.5 h-1.5 rounded-full bg-text-primary shrink-0" title="Priority"></span>
+</div>
+<!-- Task 2 -->
+<div class="task-row min-h-[60px] px-4 py-4 flex items-center justify-between gap-3 cursor-pointer transition-colors hover:bg-surface/40" onclick="toggleTask(this)">
+<div class="flex items-center gap-3 min-w-0">
+<button aria-label="Toggle task" class="task-checkbox w-5 h-5 rounded-lg border border-text-muted flex items-center justify-center shrink-0 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px] text-background-main hidden">check</span>
+</button>
+<div class="min-w-0">
+<p class="task-title font-body-md text-body-md text-text-primary truncate">Review monochrome token contrast</p>
+<p class="font-body-sm text-body-sm text-text-muted">Local queue · Pending sync</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted shrink-0">Today</span>
+</div>
+<!-- Task 3 (Completed) -->
+<div class="task-row min-h-[60px] px-4 py-4 flex items-center justify-between gap-3 cursor-pointer transition-colors hover:bg-surface/40" data-completed="true" onclick="toggleTask(this)">
+<div class="flex items-center gap-3 min-w-0">
+<button aria-label="Toggle task" class="task-checkbox w-5 h-5 rounded-lg border border-text-primary bg-text-primary flex items-center justify-center shrink-0 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px] text-background-main">check</span>
+</button>
+<div class="min-w-0">
+<p class="task-title font-body-md text-body-md text-text-muted line-through truncate">Export local focus session log</p>
+<p class="font-body-sm text-body-sm text-text-muted">Completed · Stored locally</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-text-muted shrink-0">save</span>
+</div>
+</div>
+</section>
+<!-- SECTION 02 / DESTRUCTIVE & RECOVERY STATES -->
+<section class="space-y-4">
+<h3 class="font-label-sm text-label-sm text-text-secondary tracking-wider">SECTION 02 / DESTRUCTIVE &amp; RECOVERY STATES</h3>
+<div class="space-y-3">
+<!-- 01 / FAILED DELETION -->
+<div class="bg-background-secondary border border-border-subtle rounded-xl p-4 space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-muted">01 / FAILED DELETION</span>
+<span class="material-symbols-outlined text-[18px] text-text-secondary">delete_forever</span>
+</div>
+<div class="flex items-center justify-between gap-3">
+<p class="font-body-md text-body-md text-text-primary">Could not delete task. Item was kept.</p>
+<button class="shrink-0 px-3 py-1.5 rounded-lg bg-surface border border-border-subtle font-label-md text-label-md text-text-primary hover:bg-surface-elevated active:scale-95 transition-all" onclick="triggerFeedback(this, &#39;Retrying...&#39;)" type="button">
+              Retry
+            </button>
+</div>
+</div>
+<!-- 02 / FAILED IMPORT -->
+<div class="bg-background-secondary border border-border-subtle rounded-xl p-4 space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-muted">02 / FAILED IMPORT</span>
+<span class="material-symbols-outlined text-[18px] text-text-secondary">upload_file</span>
+</div>
+<div class="flex items-center justify-between gap-3">
+<p class="font-body-md text-body-md text-text-primary">Import interrupted. Workspace unchanged.</p>
+<button class="shrink-0 px-3 py-1.5 rounded-lg bg-surface border border-border-subtle font-label-md text-label-md text-text-primary hover:bg-surface-elevated active:scale-95 transition-all" onclick="triggerFeedback(this, &#39;Retrying...&#39;)" type="button">
+              Retry
+            </button>
+</div>
+</div>
+<!-- 03 / INTERRUPTED BACKUP -->
+<div class="bg-background-secondary border border-border-subtle rounded-xl p-4 space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-muted">03 / INTERRUPTED BACKUP</span>
+<span class="material-symbols-outlined text-[18px] text-text-secondary">backup</span>
+</div>
+<div class="flex items-center justify-between gap-3">
+<p class="font-body-md text-body-md text-text-primary">Backup interrupted. Partial file discarded.</p>
+<button class="shrink-0 px-3 py-1.5 rounded-lg bg-surface border border-border-subtle font-label-md text-label-md text-text-primary hover:bg-surface-elevated active:scale-95 transition-all" onclick="triggerFeedback(this, &#39;Resuming...&#39;)" type="button">
+              Resume
+            </button>
+</div>
+</div>
+<!-- 04 / UNSAVED CHANGES -->
+<div class="bg-background-secondary border border-border-subtle rounded-xl p-4 space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-muted">04 / UNSAVED CHANGES</span>
+<span class="material-symbols-outlined text-[18px] text-text-secondary">edit_note</span>
+</div>
+<p class="font-body-md text-body-md text-text-primary">You have unsaved edits.</p>
+<div class="flex items-center justify-end gap-2 pt-1">
+<button class="px-3 py-1.5 rounded-lg border border-border-subtle font-label-md text-label-md text-text-secondary hover:text-text-primary hover:bg-surface active:scale-95 transition-all" onclick="triggerFeedback(this, &#39;Discarded&#39;)" type="button">
+              Discard
+            </button>
+<button class="px-3.5 py-1.5 rounded-lg bg-text-primary font-label-md text-label-md text-background-main hover:bg-on-surface active:scale-95 transition-all" onclick="triggerFeedback(this, &#39;Editing&#39;)" type="button">
+              Keep Editing
+            </button>
+</div>
+</div>
+<!-- 05 / RETRY AFTER FAILED ACTION -->
+<div class="space-y-2 pt-1">
+<span class="font-label-sm text-label-sm text-text-muted block">05 / RETRY AFTER FAILED ACTION</span>
+<div class="bg-surface border border-border-subtle rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-text-primary shrink-0"></span>
+<span class="font-body-md text-body-md text-text-primary">Action failed</span>
+</div>
+<button class="font-label-lg text-label-lg text-text-primary hover:text-text-secondary active:scale-95 transition-all" onclick="triggerFeedback(this, &#39;Retried&#39;)" type="button">
+              Retry
+            </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Primary Navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-32px)] max-w-[358px] h-[60px] rounded-3xl bg-background-secondary/95 border border-border px-2 flex items-center justify-between">
+<a aria-label="Home" class="flex items-center justify-center w-11 h-11 rounded-full text-text-secondary hover:text-on-background transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">home</span>
+</a>
+<a aria-current="page" aria-label="Today" class="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-elevated text-on-background transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">today</span>
+<span class="font-label-sm text-label-sm">Today</span>
+</a>
+<a aria-label="Projects" class="flex items-center justify-center w-11 h-11 rounded-full text-text-secondary hover:text-on-background transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">folder</span>
+</a>
+<a aria-label="Calendar" class="flex items-center justify-center w-11 h-11 rounded-full text-text-secondary hover:text-on-background transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</a>
+<a aria-label="More" class="flex items-center justify-center w-11 h-11 rounded-full text-text-secondary hover:text-on-background transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</a>
+</nav>
+<script>
+    function toggleTask(row) {
+      const isCompleted = row.getAttribute('data-completed') === 'true';
+      const checkbox = row.querySelector('.task-checkbox');
+      const checkIcon = checkbox.querySelector('.material-symbols-outlined');
+      const title = row.querySelector('.task-title');
+
+      if (isCompleted) {
+        row.setAttribute('data-completed', 'false');
+        checkbox.classList.remove('bg-text-primary', 'border-text-primary');
+        checkbox.classList.add('border-text-muted');
+        checkIcon.classList.add('hidden');
+        title.classList.remove('text-text-muted', 'line-through');
+        title.classList.add('text-text-primary');
+      } else {
+        row.setAttribute('data-completed', 'true');
+        checkbox.classList.add('bg-text-primary', 'border-text-primary');
+        checkbox.classList.remove('border-text-muted', 'border-text-secondary');
+        checkIcon.classList.remove('hidden');
+        title.classList.add('text-text-muted', 'line-through');
+        title.classList.remove('text-text-primary');
+      }
+    }
+
+    function triggerFeedback(btn, tempText) {
+      const originalText = btn.textContent.trim();
+      btn.textContent = tempText;
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }, 900);
+    }
+  </script>
+
+
+<script src="./prototype-nav.js" data-prototype-nav="true"></script>
+</body></html>
