@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>TODOS — Screen Library</title>
+<style>
+:root{color-scheme:dark;font-family:Manrope,Inter,system-ui,sans-serif;background:#090909;color:#f5f5f5}
+*{box-sizing:border-box}body{margin:0;background:#090909}
+header{position:sticky;top:0;z-index:5;padding:22px max(20px,calc((100vw - 1040px)/2));background:rgba(9,9,9,.94);backdrop-filter:blur(16px);border-bottom:1px solid #262626}
+.top{display:flex;justify-content:space-between;align-items:center;gap:18px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8e8e8e}h1{margin:7px 0 0;font-size:30px;letter-spacing:-.04em}header a{color:#c4c4c4;text-decoration:none;font-size:13px}main{width:min(calc(100% - 40px),1040px);margin:28px auto 72px}.intro{color:#a0a0a0;line-height:1.6}input{width:100%;padding:14px 16px;margin-top:14px;background:#191919;border:1px solid #303030;border-radius:12px;color:#f5f5f5;font:inherit;outline:none}input:focus{border-color:#777}.group{margin-top:30px}.group h2{display:flex;justify-content:space-between;margin:0 0 12px;font-size:15px}.count{color:#777;font-size:12px;font-weight:400}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.screen{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 15px;min-height:56px;border:1px solid #262626;border-radius:12px;background:#111;color:#e5e5e5;text-decoration:none;font-size:13px;transition:.15s}.screen:hover{background:#1b1b1b;border-color:#555}.screen span{color:#777;font-size:16px}.screen[hidden],.group[hidden]{display:none}.empty{display:none;color:#8e8e8e;padding:25px 0}@media(max-width:520px){header{padding:18px 20px}h1{font-size:26px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="eyebrow">TODOS · Prototype library</div><h1>Screen Library</h1></div><a href="index.html">Back to start</a></div></header>
+<main>
+<p class="intro">All 55 exported screens are listed below. Open any screen directly, then use the in-screen navigation and actions to move through connected flows.</p>
+<input id="filter" type="search" placeholder="Search screens…" aria-label="Search screens">
+<div id="catalog"></div><p id="empty" class="empty">No screens match that search.</p>
+</main>
+<script>
+const screens=[
+["Primary navigation","Home","todos_home_monochrome/code.html"],
+["Primary navigation","Today","todos_today/code.html"],
+["Primary navigation","Projects","todos_projects/code.html"],
+["Primary navigation","Calendar","todos_calendar/code.html"],
+["Primary navigation","More","todos_more/code.html"],
+["Tasks & projects","Inbox","todos_inbox/code.html"],
+["Tasks & projects","Upcoming","todos_upcoming/code.html"],
+["Tasks & projects","Project detail","todos_project_detail/code.html"],
+["Tasks & projects","Quick add task","todos_quick_add_task/code.html"],
+["Tasks & projects","Create task editor","todos_create_task_full_editor/code.html"],
+["Tasks & projects","Task detail","todos_task_detail/code.html"],
+["Tasks & projects","Edit task","todos_edit_task/code.html"],
+["Focus & insights","Focus timer","todos_focus/code.html"],
+["Focus & insights","Focus complete","todos_focus_complete/code.html"],
+["Focus & insights","Focus history","todos_focus_history/code.html"],
+["Focus & insights","Focus settings","todos_focus_settings/code.html"],
+["Focus & insights","Insights","todos_insights/code.html"],
+["Labels & categories","Labels & categories","todos_labels_categories/code.html"],
+["Labels & categories","Category / label detail","todos_category_label_detail/code.html"],
+["Labels & categories","Create / edit label","todos_create_edit_label_category/code.html"],
+["Search & notifications","Search — initial","todos_search_initial/code.html"],
+["Search & notifications","Search — live results","todos_search_live_results/code.html"],
+["Search & notifications","Search filters","todos_search_filters/code.html"],
+["Search & notifications","Search — no results","todos_search_no_results/code.html"],
+["Search & notifications","Notifications center","todos_notifications_center/code.html"],
+["Search & notifications","Notification settings","todos_notifications/code.html"],
+["Search & notifications","Notifications — clear confirmation","todos_notifications_clear_confirmation/code.html"],
+["Search & notifications","Notifications — empty","todos_notifications_empty/code.html"],
+["Settings & account","Settings","todos_settings/code.html"],
+["Settings & account","Profile","todos_profile/code.html"],
+["Settings & account","Appearance","todos_appearance/code.html"],
+["Settings & account","Productivity settings","todos_productivity_settings/code.html"],
+["Settings & account","Data & privacy","todos_data_privacy/code.html"],
+["Settings & account","About","todos_about/code.html"],
+["Onboarding","Welcome","todos_onboarding_welcome/code.html"],
+["Onboarding","Capture & organize","todos_onboarding_slide_1_capture_organize/code.html"],
+["Onboarding","Plan & focus","todos_onboarding_slide_2_plan_focus/code.html"],
+["Onboarding","Insights onboarding","todos_onboarding_slide_3_insights/code.html"],
+["Onboarding","Workspace preferences","todos_onboarding_preferences/code.html"],
+["Onboarding","Enable notifications","todos_onboarding_notifications/code.html"],
+["Onboarding","Onboarding complete","todos_onboarding_complete/code.html"],
+["Empty, error & loading states","Empty — Home & Today","todos_empty_states_home_today/code.html"],
+["Empty, error & loading states","Empty — Inbox, Upcoming & Calendar","todos_empty_states_inbox_upcoming_calendar/code.html"],
+["Empty, error & loading states","Empty — Projects & Labels","todos_empty_states_projects_labels/code.html"],
+["Empty, error & loading states","Empty — Focus & Insights","todos_empty_states_focus_insights/code.html"],
+["Empty, error & loading states","Empty — Search & Notifications","todos_empty_states_search_notifications/code.html"],
+["Empty, error & loading states","Error states & recovery","todos_error_states_recovery/code.html"],
+["Empty, error & loading states","Offline & destructive recovery","todos_offline_destructive_recovery_states/code.html"],
+["Empty, error & loading states","Loading skeletons & progress","todos_loading_states_skeletons_progress/code.html"],
+["Empty, error & loading states","Button loading & success feedback","todos_button_loading_success_feedback/code.html"],
+["Dialogs & sheets","Dialogs & confirmations","todos_dialogs_confirmations_warnings/code.html"],
+["Dialogs & sheets","Date, time & reminders sheet","todos_sheets_date_time_reminders/code.html"],
+["Dialogs & sheets","Interaction & responsive sheet","todos_sheets_interaction_responsive_states/code.html"],
+["Dialogs & sheets","Priority, project & labels sheet","todos_sheets_priority_project_labels/code.html"],
+["Dialogs & sheets","Quick actions & filter sheet","todos_sheets_quick_actions_filter_sort/code.html"]
+];
+const root=document.getElementById("catalog"),filter=document.getElementById("filter"),empty=document.getElementById("empty");
+function render(){
+ const query=filter.value.trim().toLowerCase(),groups=new Map();let visible=0;
+ screens.forEach(item=>{if(!item[1].toLowerCase().includes(query)&&!item[0].toLowerCase().includes(query))return;if(!groups.has(item[0]))groups.set(item[0],[]);groups.get(item[0]).push(item);visible++;});
+ root.replaceChildren();
+ groups.forEach((items,name)=>{
+  const section=document.createElement("section");section.className="group";
+  const heading=document.createElement("h2");heading.textContent=name;
+  const count=document.createElement("span");count.className="count";count.textContent=items.length+" screens";heading.append(count);
+  const grid=document.createElement("div");grid.className="grid";
+  items.forEach(item=>{const link=document.createElement("a");link.className="screen";link.href=item[2];link.append(document.createTextNode(item[1]));const arrow=document.createElement("span");arrow.textContent="↗";arrow.setAttribute("aria-hidden","true");link.append(arrow);grid.append(link);});
+  section.append(heading,grid);root.append(section);
+ });
+ empty.style.display=visible?"none":"block";
+}
+filter.addEventListener("input",render);render();
+</script>
+</body>
+</html>
