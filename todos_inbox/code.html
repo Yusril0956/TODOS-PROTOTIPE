@@ -1,0 +1,669 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TODOS — Inbox</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#2f3131",
+            "on-surface": "#e5e2e1",
+            "primary-container": "#e2e2e2",
+            "surface-bright": "#3a3939",
+            "surface-container": "#201f1f",
+            "tertiary-container": "#eae1dd",
+            "primary-fixed": "#e2e2e2",
+            "error": "#ffb4ab",
+            "error-container": "#93000a",
+            "surface-container-highest": "#353534",
+            "inverse-on-surface": "#313030",
+            "inverse-primary": "#5d5f5f",
+            "tertiary-fixed-dim": "#cec5c1",
+            "surface-elevated": "#222222",
+            "secondary-container": "#484949",
+            "surface-container-lowest": "#0e0e0e",
+            "text-secondary": "#A0A0A0",
+            "outline-variant": "#444748",
+            "secondary": "#c7c6c6",
+            "on-surface-variant": "#c4c7c8",
+            "on-secondary-fixed-variant": "#464747",
+            "on-tertiary-container": "#696360",
+            "primary": "#ffffff",
+            "on-tertiary": "#342f2d",
+            "on-secondary-container": "#b8b8b8",
+            "border": "#262626",
+            "border-subtle": "#303030",
+            "surface-container-low": "#1c1b1b",
+            "on-primary-fixed": "#1a1c1c",
+            "secondary-fixed-dim": "#c7c6c6",
+            "on-error": "#690005",
+            "background-secondary": "#111111",
+            "surface-container-high": "#2a2a2a",
+            "surface-tint": "#c6c6c7",
+            "inverse-surface": "#e5e2e1",
+            "secondary-fixed": "#e3e2e2",
+            "background": "#131313",
+            "text-muted": "#8e8e8e",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#1f1b19",
+            "surface": "#191919",
+            "tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#4b4643",
+            "surface-dim": "#131313",
+            "on-secondary-fixed": "#1a1c1c",
+            "surface-variant": "#353534",
+            "on-secondary": "#2f3131",
+            "on-primary-container": "#636565",
+            "primary-fixed-dim": "#c6c6c7",
+            "tertiary-fixed": "#eae1dd",
+            "background-main": "#090909",
+            "on-background": "#e5e2e1",
+            "outline": "#8e9192",
+            "on-primary-fixed-variant": "#454747",
+            "text-primary": "#F5F5F5"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "title-sm": ["Manrope"],
+            "title-md": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "body-md": ["Manrope"],
+            "title-lg": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "label-md": ["Manrope"],
+            "body-sm": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "display-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-background-main text-text-primary min-h-[884px] flex justify-center selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[884px]===min-h-screen">
+<div class="w-full max-w-md min-h-[884px] flex flex-col relative bg-background-main" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-5 h-16 bg-background-main/95 backdrop-blur-md">
+<div class="flex items-baseline gap-2">
+<span class="text-title-lg font-title-lg text-on-surface tracking-tight">TODOS</span>
+<span class="text-body-md font-body-md text-text-muted">/</span>
+<span class="text-body-md font-body-md text-text-secondary">Inbox</span>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Search" class="p-2 rounded-xl text-text-secondary hover:bg-surface hover:text-text-primary active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[20px] leading-none block">search</span>
+</button>
+<button aria-label="Account" class="p-2 rounded-xl text-text-secondary hover:bg-surface hover:text-text-primary active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[20px] leading-none block">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Scrollable Canvas -->
+<main class="flex-1 px-5 pt-2 pb-36 space-y-6">
+<!-- Inbox Header -->
+<section class="space-y-4">
+<div class="flex items-end justify-between">
+<div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-text-primary">Inbox</h1>
+<p class="font-body-md text-body-md text-text-secondary mt-0.5" id="unprocessed-count">6 unprocessed</p>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-background-secondary border border-border-subtle text-label-md font-label-md text-text-primary hover:bg-surface active:scale-95 transition-all duration-150" id="focus-quick-capture" type="button">
+<span class="material-symbols-outlined text-[16px] leading-none">add</span>
+<span>Add Task</span>
+</button>
+</div>
+<!-- Filter & Sort Row -->
+<div class="flex items-center justify-between gap-2 pt-1">
+<div aria-label="Filter inbox tasks" class="flex items-center gap-1.5" role="tablist">
+<button class="filter-pill px-3 py-1 rounded-full text-label-md font-label-md bg-surface-elevated text-text-primary transition-colors" data-filter="all" type="button">
+              All
+            </button>
+<button class="filter-pill px-3 py-1 rounded-full text-label-md font-label-md text-text-secondary hover:text-text-primary hover:bg-surface transition-colors" data-filter="unorganized" type="button">
+              Unorganized
+            </button>
+<button class="filter-pill px-3 py-1 rounded-full text-label-md font-label-md text-text-secondary hover:text-text-primary hover:bg-surface transition-colors" data-filter="priority" type="button">
+              Priority
+            </button>
+</div>
+<button class="inline-flex items-center gap-1 text-label-sm font-label-sm text-text-secondary hover:text-text-primary transition-colors py-1 px-1.5 rounded-lg" id="sort-toggle" type="button">
+<span id="sort-label">Recently added</span>
+<span class="material-symbols-outlined text-[16px] leading-none">expand_more</span>
+</button>
+</div>
+</section>
+<!-- Quick Capture Bar -->
+<section aria-label="Quick capture">
+<form class="flex items-center gap-2 bg-background-secondary border border-border-subtle rounded-xl px-3.5 py-2.5 focus-within:border-text-muted transition-colors" id="quick-capture-form">
+<input autocomplete="off" class="flex-1 bg-transparent border-0 p-0 text-body-md font-body-md text-text-primary placeholder:text-text-muted focus:ring-0 focus:outline-none" id="quick-capture-input" placeholder="Capture a task or idea..." type="text">
+<button aria-label="Expand to full editor" class="p-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] leading-none block">open_in_full</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-text-primary text-background-main text-label-sm font-label-sm hover:bg-primary-fixed active:scale-95 transition-all" type="submit">
+<span class="material-symbols-outlined text-[15px] leading-none">add</span>
+<span>Add</span>
+</button>
+</form>
+</section>
+<!-- Inbox Task List -->
+<section aria-label="Inbox tasks">
+<div class="divide-y divide-border-subtle border-t border-b border-border-subtle" id="task-list">
+<!-- Task 1 -->
+<div class="task-row group py-4 flex items-start gap-3.5" data-organized="false" data-priority="high">
+<button aria-label="Complete task" class="task-checkbox mt-0.5 w-5 h-5 rounded-lg border border-text-secondary flex items-center justify-center shrink-0 hover:border-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px] leading-none text-background-main hidden">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<p class="task-title text-body-md font-body-md text-text-primary font-medium">Draft Q4 architecture review notes</p>
+<button aria-label="Task options" class="task-menu-btn p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface transition-colors shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px] leading-none block">more_vert</span>
+</button>
+</div>
+<p class="text-body-sm font-body-sm text-text-secondary truncate mt-0.5">Outline service boundaries and latency targets before Friday sync</p>
+<div class="flex items-center flex-wrap gap-2.5 mt-2">
+<span class="text-label-sm font-label-sm text-text-muted">Added 10m ago</span>
+<span class="inline-flex items-center gap-1 text-label-sm font-label-sm text-text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-text-primary"></span>
+                  High
+                </span>
+<span class="px-2 py-0.5 rounded-md bg-surface text-label-sm font-label-sm text-text-secondary">#infra</span>
+</div>
+</div>
+</div>
+<!-- Task 2 -->
+<div class="task-row group py-4 flex items-start gap-3.5" data-organized="false" data-priority="normal">
+<button aria-label="Complete task" class="task-checkbox mt-0.5 w-5 h-5 rounded-lg border border-text-muted flex items-center justify-center shrink-0 hover:border-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px] leading-none text-background-main hidden">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<p class="task-title text-body-md font-body-md text-text-primary font-medium">Review mobile typography scale</p>
+<button aria-label="Task options" class="task-menu-btn p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface transition-colors shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px] leading-none block">more_vert</span>
+</button>
+</div>
+<p class="text-body-sm font-body-sm text-text-secondary truncate mt-0.5">Check line-height and tracking on 32px display headers</p>
+<div class="flex items-center flex-wrap gap-2.5 mt-2">
+<span class="text-label-sm font-label-sm text-text-muted">Added 1h ago</span>
+<span class="px-2 py-0.5 rounded-md bg-surface text-label-sm font-label-sm text-text-secondary">#design</span>
+</div>
+</div>
+</div>
+<!-- Task 3 -->
+<div class="task-row group py-4 flex items-start gap-3.5" data-organized="true" data-priority="high">
+<button aria-label="Complete task" class="task-checkbox mt-0.5 w-5 h-5 rounded-lg border border-text-secondary flex items-center justify-center shrink-0 hover:border-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px] leading-none text-background-main hidden">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<p class="task-title text-body-md font-body-md text-text-primary font-medium">Schedule sync with design lead</p>
+<button aria-label="Task options" class="task-menu-btn p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface transition-colors shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px] leading-none block">more_vert</span>
+</button>
+</div>
+<div class="flex items-center flex-wrap gap-2.5 mt-2">
+<span class="text-label-sm font-label-sm text-text-muted">Added 3h ago</span>
+<span class="inline-flex items-center gap-1 text-label-sm font-label-sm text-text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-text-primary"></span>
+                  High
+                </span>
+</div>
+</div>
+</div>
+<!-- Task 4 -->
+<div class="task-row group py-4 flex items-start gap-3.5" data-organized="false" data-priority="normal">
+<button aria-label="Complete task" class="task-checkbox mt-0.5 w-5 h-5 rounded-lg border border-text-muted flex items-center justify-center shrink-0 hover:border-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px] leading-none text-background-main hidden">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<p class="task-title text-body-md font-body-md text-text-primary font-medium">Book flight for summit</p>
+<button aria-label="Task options" class="task-menu-btn p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface transition-colors shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px] leading-none block">more_vert</span>
+</button>
+</div>
+<p class="text-body-sm font-body-sm text-text-secondary truncate mt-0.5">Compare morning departures to SFO</p>
+<div class="flex items-center flex-wrap gap-2.5 mt-2">
+<span class="text-label-sm font-label-sm text-text-muted">Yesterday</span>
+<span class="px-2 py-0.5 rounded-md bg-surface text-label-sm font-label-sm text-text-secondary">#ops</span>
+</div>
+</div>
+</div>
+<!-- Task 5 -->
+<div class="task-row group py-4 flex items-start gap-3.5" data-organized="false" data-priority="normal">
+<button aria-label="Complete task" class="task-checkbox mt-0.5 w-5 h-5 rounded-lg border border-text-muted flex items-center justify-center shrink-0 hover:border-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px] leading-none text-background-main hidden">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<p class="task-title text-body-md font-body-md text-text-primary font-medium">Consolidate user feedback</p>
+<button aria-label="Task options" class="task-menu-btn p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface transition-colors shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px] leading-none block">more_vert</span>
+</button>
+</div>
+<div class="flex items-center flex-wrap gap-2.5 mt-2">
+<span class="text-label-sm font-label-sm text-text-muted">Yesterday</span>
+</div>
+</div>
+</div>
+<!-- Task 6 -->
+<div class="task-row group py-4 flex items-start gap-3.5" data-organized="true" data-priority="normal">
+<button aria-label="Complete task" class="task-checkbox mt-0.5 w-5 h-5 rounded-lg border border-text-muted flex items-center justify-center shrink-0 hover:border-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px] leading-none text-background-main hidden">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<p class="task-title text-body-md font-body-md text-text-primary font-medium">Update API rate limit docs</p>
+<button aria-label="Task options" class="task-menu-btn p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface transition-colors shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px] leading-none block">more_vert</span>
+</button>
+</div>
+<p class="text-body-sm font-body-sm text-text-secondary truncate mt-0.5">Document burst window headers for v2 endpoints</p>
+<div class="flex items-center flex-wrap gap-2.5 mt-2">
+<span class="text-label-sm font-label-sm text-text-muted">2d ago</span>
+<span class="px-2 py-0.5 rounded-md bg-surface text-label-sm font-label-sm text-text-secondary">#infra</span>
+</div>
+</div>
+</div>
+<!-- Completed Task -->
+<div class="task-row group py-4 flex items-start gap-3.5" data-completed="true" data-organized="true" data-priority="normal">
+<button aria-label="Uncomplete task" class="task-checkbox mt-0.5 w-5 h-5 rounded-lg bg-text-primary border border-text-primary flex items-center justify-center shrink-0 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px] leading-none text-background-main">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<p class="task-title text-body-md font-body-md text-text-muted line-through">Archive Q3 sprint retro notes</p>
+<button aria-label="Task options" class="task-menu-btn p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface transition-colors shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px] leading-none block">more_vert</span>
+</button>
+</div>
+<div class="flex items-center flex-wrap gap-2.5 mt-1.5">
+<span class="text-label-sm font-label-sm text-text-muted">Completed today</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Overflow Action Menu (Popover) -->
+<div class="hidden fixed z-50 w-48 bg-surface border border-border-subtle rounded-xl py-1.5 shadow-lg" id="task-action-menu">
+<button class="action-item w-full px-3.5 py-2 text-left text-body-sm font-body-sm text-text-primary hover:bg-surface-elevated flex items-center gap-2.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-text-secondary">folder</span>
+<span>Assign to project</span>
+</button>
+<button class="action-item w-full px-3.5 py-2 text-left text-body-sm font-body-sm text-text-primary hover:bg-surface-elevated flex items-center gap-2.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-text-secondary">calendar_today</span>
+<span>Set due date</span>
+</button>
+<button class="action-item w-full px-3.5 py-2 text-left text-body-sm font-body-sm text-text-primary hover:bg-surface-elevated flex items-center gap-2.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-text-secondary">flag</span>
+<span>Set priority</span>
+</button>
+<button class="action-item w-full px-3.5 py-2 text-left text-body-sm font-body-sm text-text-primary hover:bg-surface-elevated flex items-center gap-2.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-text-secondary">today</span>
+<span>Move to Today</span>
+</button>
+<div class="my-1 border-t border-border-subtle"></div>
+<button class="action-item w-full px-3.5 py-2 text-left text-body-sm font-body-sm text-error hover:bg-surface-elevated flex items-center gap-2.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+<span>Archive / Delete</span>
+</button>
+</div>
+<!-- Global Floating Capsule Navigation -->
+<nav aria-label="Primary navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-32px)] max-w-[358px] h-[60px] rounded-3xl bg-background-secondary/95 backdrop-blur-md border border-border flex items-center justify-between px-2">
+<a aria-label="Home" class="p-2.5 rounded-full text-text-secondary hover:text-on-background transition-colors flex items-center justify-center" href="#">
+<span class="material-symbols-outlined text-[20px] leading-none block">home</span>
+</a>
+<a aria-label="Today" class="px-3.5 py-2 rounded-full bg-surface-elevated text-on-background flex items-center gap-1.5 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] leading-none block">today</span>
+<span class="text-[13px] font-medium leading-none">Today</span>
+</a>
+<a aria-label="Projects" class="p-2.5 rounded-full text-text-secondary hover:text-on-background transition-colors flex items-center justify-center" href="#">
+<span class="material-symbols-outlined text-[20px] leading-none block">folder</span>
+</a>
+<a aria-label="Calendar" class="p-2.5 rounded-full text-text-secondary hover:text-on-background transition-colors flex items-center justify-center" href="#">
+<span class="material-symbols-outlined text-[20px] leading-none block">calendar_today</span>
+</a>
+<a aria-label="More" class="p-2.5 rounded-full text-text-secondary hover:text-on-background transition-colors flex items-center justify-center" href="#">
+<span class="material-symbols-outlined text-[20px] leading-none block">more_horiz</span>
+</a>
+</nav>
+</div>
+<script>
+    (function () {
+      const taskList = document.getElementById('task-list');
+      const countEl = document.getElementById('unprocessed-count');
+      const quickForm = document.getElementById('quick-capture-form');
+      const quickInput = document.getElementById('quick-capture-input');
+      const focusBtn = document.getElementById('focus-quick-capture');
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const actionMenu = document.getElementById('task-action-menu');
+      const sortToggle = document.getElementById('sort-toggle');
+      const sortLabel = document.getElementById('sort-label');
+
+      function updateCount() {
+        const activeTasks = taskList.querySelectorAll('.task-row:not([data-completed="true"])').length;
+        countEl.textContent = activeTasks + ' unprocessed';
+      }
+
+      // Focus quick capture from "+ Add Task"
+      focusBtn.addEventListener('click', () => {
+        quickInput.focus();
+      });
+
+      // Quick capture submit
+      quickForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = quickInput.value.trim();
+        if (!title) return;
+
+        const row = document.createElement('div');
+        row.className = 'task-row group py-4 flex items-start gap-3.5';
+        row.setAttribute('data-priority', 'normal');
+        row.setAttribute('data-organized', 'false');
+        row.innerHTML = `
+          <button type="button" aria-label="Complete task" class="task-checkbox mt-0.5 w-5 h-5 rounded-lg border border-text-muted flex items-center justify-center shrink-0 hover:border-text-primary transition-colors">
+            <span class="material-symbols-outlined text-[14px] leading-none text-background-main hidden">check</span>
+          </button>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <p class="task-title text-body-md font-body-md text-text-primary font-medium"></p>
+              <button type="button" aria-label="Task options" class="task-menu-btn p-1 -mr-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface transition-colors shrink-0">
+                <span class="material-symbols-outlined text-[18px] leading-none block">more_vert</span>
+              </button>
+            </div>
+            <div class="flex items-center flex-wrap gap-2.5 mt-2">
+              <span class="text-label-sm font-label-sm text-text-muted">Just now</span>
+            </div>
+          </div>
+        `;
+        row.querySelector('.task-title').textContent = title;
+        taskList.prepend(row);
+        quickInput.value = '';
+        updateCount();
+      });
+
+      // Delegate checkbox & menu clicks
+      taskList.addEventListener('click', (e) => {
+        const checkbox = e.target.closest('.task-checkbox');
+        if (checkbox) {
+          const row = checkbox.closest('.task-row');
+          const title = row.querySelector('.task-title');
+          const icon = checkbox.querySelector('.material-symbols-outlined');
+          const isCompleted = row.getAttribute('data-completed') === 'true';
+
+          if (isCompleted) {
+            row.removeAttribute('data-completed');
+            row.classList.remove('opacity-70');
+            checkbox.classList.remove('bg-text-primary', 'border-text-primary');
+            checkbox.classList.add('border-text-muted');
+            icon.classList.add('hidden');
+            title.classList.remove('text-text-muted', 'line-through');
+            title.classList.add('text-text-primary', 'font-medium');
+          } else {
+            row.setAttribute('data-completed', 'true');
+            row.classList.add('opacity-70');
+            checkbox.classList.add('bg-text-primary', 'border-text-primary');
+            checkbox.classList.remove('border-text-muted', 'border-text-secondary');
+            icon.classList.remove('hidden');
+            title.classList.add('text-text-muted', 'line-through');
+            title.classList.remove('text-text-primary', 'font-medium');
+          }
+          updateCount();
+          return;
+        }
+
+        const menuBtn = e.target.closest('.task-menu-btn');
+        if (menuBtn) {
+          e.stopPropagation();
+          const rect = menuBtn.getBoundingClientRect();
+          actionMenu.style.top = Math.min(rect.bottom + 6, window.innerHeight - 230) + 'px';
+          actionMenu.style.left = Math.max(16, rect.right - 192) + 'px';
+          actionMenu.classList.toggle('hidden');
+        }
+      });
+
+      // Close action menu on outside click
+      document.addEventListener('click', (e) => {
+        if (!actionMenu.contains(e.target) && !e.target.closest('.task-menu-btn')) {
+          actionMenu.classList.add('hidden');
+        }
+      });
+
+      actionMenu.querySelectorAll('.action-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          actionMenu.classList.add('hidden');
+        });
+      });
+
+      // Filter pills
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          filterPills.forEach((p) => {
+            p.classList.remove('bg-surface-elevated', 'text-text-primary');
+            p.classList.add('text-text-secondary');
+          });
+          pill.classList.add('bg-surface-elevated', 'text-text-primary');
+          pill.classList.remove('text-text-secondary');
+
+          const filter = pill.getAttribute('data-filter');
+          taskList.querySelectorAll('.task-row').forEach((row) => {
+            if (filter === 'all') {
+              row.classList.remove('hidden');
+            } else if (filter === 'unorganized') {
+              row.classList.toggle('hidden', row.getAttribute('data-organized') !== 'false');
+            } else if (filter === 'priority') {
+              row.classList.toggle('hidden', row.getAttribute('data-priority') !== 'high');
+            }
+          });
+        });
+      });
+
+      // Sort cycle
+      const sortOptions = ['Recently added', 'Priority', 'Oldest first'];
+      let sortIdx = 0;
+      sortToggle.addEventListener('click', () => {
+        sortIdx = (sortIdx + 1) % sortOptions.length;
+        sortLabel.textContent = sortOptions[sortIdx];
+      });
+    })();
+  </script>
+
+
+<script data-prototype-nav="true">
+(function(){
+  const R = {
+    home: "../a0250100545a4e5f8ef0d5075127e0b9/index.html",
+    today: "../533a3d66926646ea805273ab0f0026bc/index.html",
+    inbox: "../32a8667edac14e5eafca135aaf747ab2/index.html",
+    upcoming: "../03f004ce4eca4d0db8ad9097145fe88d/index.html",
+    projects: "../8e0dd3728a7d48948636ed29d333201f/index.html",
+    project_detail: "../210e518de97c486baf759e7184ce6f33/index.html",
+    calendar: "../0437479aabf24e91bad42ca0df2c9357/index.html",
+    more: "../9d3e9fc4197d42a8944559d48bcc1df5/index.html",
+    quick_add: "../a2147b05e09d4e399d27454c53a0027f/index.html",
+    create_task: "../3ea6aedea4ba4d61a73e0396d0880c9a/index.html",
+    task_detail: "../776dd91403e844328fc975ef55dbf7f2/index.html",
+    edit_task: "../829f022845134412af430bca2cf0892c/index.html",
+    focus: "../0e512825c08e41269968d074f65ba140/index.html",
+    focus_complete: "../18d93c12fd194482a81ebb13b51840c1/index.html",
+    focus_settings: "../06b65edb65f84df89dd1c52c68a577b8/index.html",
+    focus_history: "../e6472801f7234fc0bee73dd1f90728d0/index.html",
+    insights: "../f92716fd3ff647bebfc3e81dbf196171/index.html",
+    labels: "../7b01ae3d197140a296ab1e2126210ec9/index.html",
+    label_edit: "../f838111e16b24dd092f15b517d3c2674/index.html",
+    label_detail: "../cef9dbdd3b384887beb639d0878813cd/index.html",
+    search: "../f24703d70dc8429f9462403ce8655247/index.html",
+    search_results: "../667b1a84fa404802a3616e3e2f9d8f7f/index.html",
+    search_filters: "../d5e70b8920734fb6bc265b7ba8c9b65e/index.html",
+    notifications_center: "../244fdf58d030415d9a4ae0321855aa8d/index.html",
+    notifications_clear: "../8270817fc4c84f8686506565b180d6fc/index.html",
+    settings: "../2714d97754fe4a898cce002470bdb973/index.html",
+    profile: "../df06b24984294158a2ff92776321e246/index.html",
+    appearance: "../a60cd98edea14305b90c67f8951b1314/index.html",
+    notifications_settings: "../7e8323c47f464b11a33d88c7e6c1b9ff/index.html",
+    productivity_settings: "../157e0cb55b1641789b2bef1daa2e98c6/index.html",
+    data_privacy: "../b0e01ef39721467382b62ed2659e2b63/index.html",
+    about: "../39b5e74e0d0b4c0992213f19fd95ea49/index.html",
+    ob_welcome: "../a1e14c1ef5884841a816786053c2c71c/index.html",
+    ob_slide1: "../06d7fff3f7494ff79bbe37345d674c11/index.html",
+    ob_slide2: "../fc0f476da8c44c0db7b6209663364cbc/index.html",
+    ob_slide3: "../75645f0dc7404428bfad866581c27a87/index.html",
+    ob_prefs: "../47b7338ec6014d0aa543659bcb37b00d/index.html",
+    ob_notif: "../2e146fb5b13448d58252c0612b60d745/index.html",
+    ob_complete: "../22fad9d377934ac7afba23d7a1818864/index.html"
+  };
+
+  const go = (url) => { if (url) window.location.href = url; };
+  const cur = window.location.pathname;
+
+  // 1. Wire bottom navigation items
+  document.querySelectorAll("nav a, nav button").forEach(el => {
+    const lbl = (el.getAttribute("aria-label") || el.textContent || "").toLowerCase();
+    let target = null;
+    if (lbl.includes("home")) target = R.home;
+    else if (lbl.includes("today")) target = R.today;
+    else if (lbl.includes("project")) target = R.projects;
+    else if (lbl.includes("calendar")) target = R.calendar;
+    else if (lbl.includes("more")) target = R.more;
+    if (target) {
+      if (el.tagName === "A") el.setAttribute("href", target);
+      else el.addEventListener("click", () => go(target));
+    }
+  });
+
+  // 2. Wire top header icons (Search, Account, Notifications, Settings, Back)
+  document.querySelectorAll("header button, header a").forEach(el => {
+    const lbl = (el.getAttribute("aria-label") || "").toLowerCase();
+    const icon = (el.querySelector(".material-symbols-outlined")?.textContent || "").trim();
+    if (lbl.includes("search") || icon === "search") {
+      el.addEventListener("click", () => go(R.search));
+    } else if (lbl.includes("account") || lbl.includes("profile") || icon === "account_circle") {
+      el.addEventListener("click", () => go(R.profile));
+    } else if (lbl.includes("notification") || icon === "notifications") {
+      el.addEventListener("click", () => go(R.notifications_center));
+    } else if (lbl.includes("setting") || icon === "settings") {
+      el.addEventListener("click", () => go(cur.includes("0e512825") ? R.focus_settings : R.settings));
+    } else if (lbl.includes("back") || icon === "arrow_back" || icon === "close") {
+      el.addEventListener("click", () => {
+        if (window.history.length > 1) window.history.back();
+        else go(R.home);
+      });
+    }
+  });
+
+  // 3. Wire common text-based navigation triggers
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("a, button, [role=button]");
+    if (!el || el.closest("nav") || el.closest("header")) return;
+    if (e.target.closest("input[type=checkbox]") || el.getAttribute("role") === "switch") return;
+
+    const txt = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+    const lbl = (el.getAttribute("aria-label") || "").toLowerCase();
+    const icon = (el.querySelector(".material-symbols-outlined")?.textContent || "").trim();
+
+    if (txt.includes("open task")) return go(R.task_detail);
+    if (txt.includes("view all") && cur.includes("a0250100")) return go(R.projects);
+    if (txt === "+ add" || lbl.includes("add task") || lbl.includes("quick add") || icon === "add") return go(R.quick_add);
+    if (txt.includes("full editor") || txt.includes("more options")) return go(R.create_task);
+    if (txt.includes("edit task")) return go(R.edit_task);
+    if (txt.includes("start focus") || txt.includes("focus session")) return go(R.focus);
+    if (txt.includes("finish & return") || txt.includes("go to home") || txt.includes("back to home")) return go(R.home);
+    if (txt.includes("start another focus") || txt.includes("start 5m break")) return go(R.focus);
+    if (txt.includes("focus history") || icon === "history") return go(R.focus_history);
+    if (txt.includes("clear all")) return go(R.notifications_clear);
+
+    // More / Settings / Onboarding routing
+    if (cur.includes("9d3e9fc4")) { // More
+      if (txt.includes("inbox")) return go(R.inbox);
+      if (txt.includes("upcoming")) return go(R.upcoming);
+      if (txt.includes("focus") || txt.includes("pomodoro")) return go(R.focus);
+      if (txt.includes("insight") || txt.includes("analytic")) return go(R.insights);
+      if (txt.includes("label") || txt.includes("categor")) return go(R.labels);
+      if (txt.includes("notification")) return go(R.notifications_center);
+      if (txt.includes("setting")) return go(R.settings);
+    }
+    if (cur.includes("2714d977")) { // Settings
+      if (txt.includes("alex morgan") || txt.includes("profile")) return go(R.profile);
+      if (txt.includes("appearance")) return go(R.appearance);
+      if (txt.includes("notification")) return go(R.notifications_settings);
+      if (txt.includes("productivity") || txt.includes("default") || txt.includes("calendar & focus")) return go(R.productivity_settings);
+      if (txt.includes("data") || txt.includes("backup") || txt.includes("export") || txt.includes("app lock")) return go(R.data_privacy);
+      if (txt.includes("about") || txt.includes("version") || txt.includes("license") || txt.includes("support")) return go(R.about);
+    }
+    // Onboarding chain
+    if (cur.includes("a1e14c1e") && (txt.includes("get started") || txt.includes("continue") || txt.includes("next"))) return go(R.ob_slide1);
+    if (cur.includes("06d7fff3") && (txt.includes("continue") || txt.includes("next"))) return go(R.ob_slide2);
+    if (cur.includes("fc0f476d") && (txt.includes("continue") || txt.includes("next"))) return go(R.ob_slide3);
+    if (cur.includes("75645f0d") && (txt.includes("continue") || txt.includes("next"))) return go(R.ob_prefs);
+    if (cur.includes("47b7338e") && (txt.includes("continue") || txt.includes("next") || txt.includes("skip"))) return go(R.ob_notif);
+    if (cur.includes("2e146fb5") && (txt.includes("enable") || txt.includes("continue") || txt.includes("skip") || txt.includes("not now"))) return go(R.ob_complete);
+    if (cur.includes("22fad9d3") && (txt.includes("start") || txt.includes("open") || txt.includes("home") || txt.includes("finish"))) return go(R.home);
+  });
+})();
+</script>
+</body></html>

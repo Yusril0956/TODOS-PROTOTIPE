@@ -1,0 +1,579 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TODOS — Sheets: Interaction &amp; Responsive States</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#131313",
+            "on-secondary-container": "#b8b8b8",
+            "secondary-container": "#484949",
+            "on-error": "#690005",
+            "surface-bright": "#3a3939",
+            "tertiary-container": "#eae1dd",
+            "tertiary-fixed": "#eae1dd",
+            "background-main": "#090909",
+            "on-tertiary-fixed": "#1f1b19",
+            "surface-container": "#201f1f",
+            "on-secondary-fixed-variant": "#464747",
+            "surface-variant": "#353534",
+            "on-primary-fixed-variant": "#454747",
+            "text-primary": "#F5F5F5",
+            "on-background": "#e5e2e1",
+            "border": "#262626",
+            "border-subtle": "#303030",
+            "on-primary-container": "#636565",
+            "background-secondary": "#111111",
+            "on-tertiary-container": "#696360",
+            "on-primary": "#2f3131",
+            "outline": "#8e9192",
+            "on-tertiary": "#342f2d",
+            "tertiary": "#ffffff",
+            "text-secondary": "#A0A0A0",
+            "surface-container-low": "#1c1b1b",
+            "on-tertiary-fixed-variant": "#4b4643",
+            "on-error-container": "#ffdad6",
+            "secondary-fixed": "#e3e2e2",
+            "error": "#ffb4ab",
+            "surface-tint": "#c6c6c7",
+            "on-surface-variant": "#c4c7c8",
+            "primary-fixed-dim": "#c6c6c7",
+            "inverse-surface": "#e5e2e1",
+            "primary": "#ffffff",
+            "secondary": "#c7c6c6",
+            "surface-elevated": "#222222",
+            "surface-container-highest": "#353534",
+            "primary-container": "#e2e2e2",
+            "error-container": "#93000a",
+            "on-secondary": "#2f3131",
+            "on-secondary-fixed": "#1a1c1c",
+            "surface-container-lowest": "#0e0e0e",
+            "on-primary-fixed": "#1a1c1c",
+            "background": "#131313",
+            "secondary-fixed-dim": "#c7c6c6",
+            "text-muted": "#8e8e8e",
+            "inverse-primary": "#5d5f5f",
+            "on-surface": "#e5e2e1",
+            "surface-container-high": "#2a2a2a",
+            "tertiary-fixed-dim": "#cec5c1",
+            "surface": "#191919",
+            "inverse-on-surface": "#313030",
+            "primary-fixed": "#e2e2e2",
+            "outline-variant": "#444748"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Manrope"],
+            "title-md": ["Manrope"],
+            "body-sm": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "title-lg": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "body-md": ["Manrope"],
+            "label-md": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "title-sm": ["Manrope"],
+            "display-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: #090909;
+      color: #F5F5F5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-background-main text-text-primary min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-background-main/95 backdrop-blur-md">
+<div class="max-w-md mx-auto flex justify-between items-center w-full px-4 h-16">
+<button aria-label="Search" class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">search</span>
+</button>
+<span class="text-title-lg font-title-lg text-on-surface tracking-tight font-bold">TODOS</span>
+<button aria-label="Account" class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Showcase Canvas -->
+<main class="max-w-md mx-auto px-5 pt-6 pb-20 space-y-10">
+<!-- Editorial Header -->
+<section class="space-y-2 border-b border-border-subtle pb-6">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-muted tracking-widest">ANDROID UI LIBRARY</span>
+<span class="font-label-sm text-label-sm text-text-secondary border border-border-subtle px-2 py-0.5 rounded-lg">v2.4</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-text-primary">Sheets — Interaction &amp; Responsive States</h1>
+<p class="font-body-md text-body-md text-text-secondary">
+        Monochrome bottom sheet behaviors for Android: safe-area insets, scrollable containers, inline validation, and soft keyboard adaptation.
+      </p>
+</section>
+<!-- 01 / SHEET OPENING & SAFE AREA -->
+<section class="space-y-4">
+<div class="space-y-1">
+<h2 class="font-label-md text-label-md text-text-primary tracking-wider">01 / SHEET OPENING &amp; SAFE AREA</h2>
+<p class="font-body-sm text-body-sm text-text-secondary">Dimmed app backdrop with bottom sheet resting cleanly above the Android system gesture bar.</p>
+</div>
+<!-- Android Device Frame -->
+<div class="bg-background-main border border-border-subtle rounded-xl overflow-hidden">
+<!-- Simulated Dimmed App Backdrop -->
+<div class="relative h-[340px] flex flex-col justify-end bg-background-main">
+<!-- Faint background tasks behind scrim -->
+<div class="absolute inset-0 p-4 space-y-3 pointer-events-none">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-text-primary">Today</span>
+<span class="font-label-sm text-label-sm text-text-secondary">4 tasks</span>
+</div>
+<div class="h-12 bg-background-secondary border border-border-subtle rounded-xl px-3 flex items-center gap-3">
+<div class="w-4 h-4 rounded-lg border border-text-muted"></div>
+<div class="h-2.5 w-32 bg-surface-container-high rounded-full"></div>
+</div>
+<div class="h-12 bg-background-secondary border border-border-subtle rounded-xl px-3 flex items-center gap-3">
+<div class="w-4 h-4 rounded-lg border border-text-muted"></div>
+<div class="h-2.5 w-44 bg-surface-container-high rounded-full"></div>
+</div>
+</div>
+<!-- Scrim Overlay -->
+<div class="absolute inset-0 bg-background-main/70"></div>
+<!-- Bottom Sheet -->
+<div class="relative z-10 bg-surface border-t border-border-subtle rounded-t-xl px-5 pt-3 pb-4 space-y-4">
+<!-- Drag Handle -->
+<div class="flex justify-center">
+<div class="w-9 h-1 rounded-full bg-outline-variant"></div>
+</div>
+<!-- Sheet Header with Close Button -->
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-title-md text-title-md text-text-primary">Quick Actions</h3>
+<p class="font-body-sm text-body-sm text-text-secondary">Select an action for this task</p>
+</div>
+<button aria-label="Close sheet" class="p-2 rounded-xl bg-surface-elevated text-text-primary border border-border-subtle active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Sheet Content -->
+<div class="space-y-1">
+<button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-surface-elevated text-left transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px] text-text-secondary">edit</span>
+<span class="font-body-md text-body-md text-text-primary">Rename task</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-surface-elevated text-left transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px] text-text-secondary">schedule</span>
+<span class="font-body-md text-body-md text-text-primary">Reschedule</span>
+</button>
+</div>
+</div>
+<!-- Android System Navigation Bar Safe-Area -->
+<div class="relative z-10 bg-background-secondary border-t border-border-subtle h-7 flex items-center justify-center">
+<div class="w-24 h-1 rounded-full bg-text-muted/60"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- 02 / EXPANDED SCROLLABLE CONTENT -->
+<section class="space-y-4">
+<div class="space-y-1">
+<h2 class="font-label-md text-label-md text-text-primary tracking-wider">02 / EXPANDED SCROLLABLE CONTENT</h2>
+<p class="font-body-sm text-body-sm text-text-secondary">Taller sheet with subtle top scroll divider and 48dp touch-target rows.</p>
+</div>
+<!-- Android Device Frame -->
+<div class="bg-background-main border border-border-subtle rounded-xl overflow-hidden">
+<div class="relative h-[380px] flex flex-col justify-end bg-background-main">
+<!-- Scrim -->
+<div class="absolute inset-0 bg-background-main/75"></div>
+<!-- Expanded Bottom Sheet -->
+<div class="relative z-10 bg-surface border-t border-border-subtle rounded-t-xl flex flex-col h-[310px]">
+<!-- Drag Handle & Sticky Header -->
+<div class="px-5 pt-3 pb-3 border-b border-border-subtle space-y-2.5 bg-surface rounded-t-xl">
+<div class="flex justify-center">
+<div class="w-9 h-1 rounded-full bg-outline-variant"></div>
+</div>
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-text-primary">Move to Project</h3>
+<span class="font-label-sm text-label-sm text-text-muted">6 projects</span>
+</div>
+</div>
+<!-- Scrollable List with Top Fade Cue -->
+<div class="relative flex-1 overflow-y-auto px-3 py-2 space-y-1">
+<!-- Subtle top scroll fade -->
+<div class="sticky top-0 left-0 right-0 h-3 bg-gradient-to-b from-surface to-transparent pointer-events-none -mt-2"></div>
+<!-- 48dp Touch Target Rows (min-h-[48px]) -->
+<button class="w-full min-h-[48px] flex items-center justify-between px-3 rounded-xl bg-surface-elevated border border-border-subtle text-left" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-text-primary">inbox</span>
+<span class="font-body-md text-body-md text-text-primary">Inbox</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-text-primary">check</span>
+</button>
+<button class="w-full min-h-[48px] flex items-center justify-between px-3 rounded-xl hover:bg-surface-elevated text-left transition-colors" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-text-secondary">folder</span>
+<span class="font-body-md text-body-md text-text-primary">Design System v2</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">12</span>
+</button>
+<button class="w-full min-h-[48px] flex items-center justify-between px-3 rounded-xl hover:bg-surface-elevated text-left transition-colors" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-text-secondary">folder</span>
+<span class="font-body-md text-body-md text-text-primary">Android Architecture</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">8</span>
+</button>
+<button class="w-full min-h-[48px] flex items-center justify-between px-3 rounded-xl hover:bg-surface-elevated text-left transition-colors" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-text-secondary">folder</span>
+<span class="font-body-md text-body-md text-text-primary">Q4 Editorial Roadmap</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">5</span>
+</button>
+<button class="w-full min-h-[48px] flex items-center justify-between px-3 rounded-xl hover:bg-surface-elevated text-left transition-colors" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-text-secondary">folder</span>
+<span class="font-body-md text-body-md text-text-primary">Personal Reading</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">19</span>
+</button>
+</div>
+</div>
+<!-- Android Safe-Area -->
+<div class="relative z-10 bg-background-secondary border-t border-border-subtle h-7 flex items-center justify-center">
+<div class="w-24 h-1 rounded-full bg-text-muted/60"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- 03 / VALIDATION ERROR STATE -->
+<section class="space-y-4">
+<div class="space-y-1">
+<h2 class="font-label-md text-label-md text-text-primary tracking-wider">03 / VALIDATION ERROR STATE</h2>
+<p class="font-body-sm text-body-sm text-text-secondary">Inline monochromatic error border and helper message without chromatic noise.</p>
+</div>
+<!-- Android Device Frame -->
+<div class="bg-background-main border border-border-subtle rounded-xl overflow-hidden">
+<div class="relative h-[340px] flex flex-col justify-end bg-background-main">
+<div class="absolute inset-0 bg-background-main/75"></div>
+<!-- Create Project Bottom Sheet -->
+<div class="relative z-10 bg-surface border-t border-border-subtle rounded-t-xl px-5 pt-3 pb-5 space-y-5">
+<div class="flex justify-center">
+<div class="w-9 h-1 rounded-full bg-outline-variant"></div>
+</div>
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-text-primary">Create Project</h3>
+<button aria-label="Close" class="p-1.5 rounded-xl text-text-secondary hover:bg-surface-elevated" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Form Field with Monochromatic Error State -->
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-text-primary" for="project-name-err">Project Name</label>
+<div class="relative">
+<input class="w-full bg-background-secondary text-text-primary placeholder:text-text-muted font-body-md text-body-md px-3.5 py-2.5 rounded-xl border border-text-primary focus:outline-none focus:ring-1 focus:ring-text-primary" id="project-name-err" placeholder="e.g., Monochrome UI" type="text" value>
+<span class="material-symbols-outlined text-[18px] text-text-primary absolute right-3 top-1/2 -translate-y-1/2">error</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-primary flex items-center gap-1.5">
+<span>Project name is required</span>
+</p>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-end gap-3 pt-1">
+<button class="px-4 py-2 rounded-xl font-label-lg text-label-lg text-text-secondary hover:text-text-primary transition-colors" type="button">
+                Cancel
+              </button>
+<button class="px-5 py-2 rounded-xl font-label-lg text-label-lg bg-surface-elevated text-text-muted border border-border-subtle cursor-not-allowed" type="button">
+                Create
+              </button>
+</div>
+</div>
+<!-- Android Safe-Area -->
+<div class="relative z-10 bg-background-secondary border-t border-border-subtle h-7 flex items-center justify-center">
+<div class="w-24 h-1 rounded-full bg-text-muted/60"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- 04 / KEYBOARD-VISIBLE STATE -->
+<section class="space-y-4">
+<div class="space-y-1">
+<h2 class="font-label-md text-label-md text-text-primary tracking-wider">04 / KEYBOARD-VISIBLE STATE</h2>
+<p class="font-body-sm text-body-sm text-text-secondary">Sheet pushed cleanly above the Android soft keyboard so the primary Save action stays visible.</p>
+</div>
+<!-- Android Device Frame -->
+<div class="bg-background-main border border-border-subtle rounded-xl overflow-hidden">
+<div class="relative h-[420px] flex flex-col justify-end bg-background-main">
+<div class="absolute inset-0 bg-background-main/75"></div>
+<!-- Bottom Sheet Pushed Above Keyboard -->
+<div class="relative z-10 bg-surface border-t border-border-subtle rounded-t-xl px-5 pt-3 pb-4 space-y-4">
+<div class="flex justify-center">
+<div class="w-9 h-1 rounded-full bg-outline-variant"></div>
+</div>
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-text-primary">New Task</h3>
+<button class="px-4 py-1.5 rounded-xl font-label-lg text-label-lg bg-text-primary text-background-main active:scale-95 transition-all" type="button">
+                Save
+              </button>
+</div>
+<div class="space-y-1.5">
+<input aria-label="Task title" class="w-full bg-background-secondary text-text-primary font-body-md text-body-md px-3.5 py-2.5 rounded-xl border border-border-subtle focus:border-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" type="text" value="Audit sheet safe-area insets">
+<div class="flex items-center gap-2 pt-1">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-elevated border border-border-subtle font-label-sm text-label-sm text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                  Today
+                </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-elevated border border-border-subtle font-label-sm text-label-sm text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">flag</span>
+                  P1
+                </span>
+</div>
+</div>
+</div>
+<!-- Minimal Monochromatic Android Soft Keyboard -->
+<div class="relative z-10 bg-background-secondary border-t border-border-subtle px-2 pt-2.5 pb-2 space-y-1.5">
+<!-- Row 1 -->
+<div class="grid grid-cols-10 gap-1">
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">Q</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">W</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">E</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">R</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">T</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">Y</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">U</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">I</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">O</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">P</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-9 gap-1 px-3">
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">A</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">S</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">D</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">F</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">G</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">H</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">J</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">K</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">L</div>
+</div>
+<!-- Row 3 -->
+<div class="flex items-center gap-1.5 px-1">
+<div class="h-8 w-10 bg-surface-container-high rounded-lg flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+</div>
+<div class="flex-1 grid grid-cols-7 gap-1">
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">Z</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">X</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">C</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">V</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">B</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">N</div>
+<div class="h-8 bg-surface-elevated rounded-lg flex items-center justify-center font-label-md text-label-md text-text-primary">M</div>
+</div>
+<div class="h-8 w-10 bg-surface-container-high rounded-lg flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined text-[16px]">backspace</span>
+</div>
+</div>
+<!-- Spacebar Row -->
+<div class="flex items-center gap-1.5 px-1 pt-0.5">
+<div class="h-8 w-12 bg-surface-container-high rounded-lg flex items-center justify-center font-label-sm text-label-sm text-text-secondary">?123</div>
+<div class="h-8 flex-1 bg-surface-elevated rounded-lg flex items-center justify-center font-label-sm text-label-sm text-text-muted">English</div>
+<div class="h-8 w-12 bg-text-primary rounded-lg flex items-center justify-center text-background-main">
+<span class="material-symbols-outlined text-[16px]">keyboard_return</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script data-prototype-nav="true">
+(function(){
+  const R = {
+    home: "../a0250100545a4e5f8ef0d5075127e0b9/index.html",
+    today: "../533a3d66926646ea805273ab0f0026bc/index.html",
+    inbox: "../32a8667edac14e5eafca135aaf747ab2/index.html",
+    upcoming: "../03f004ce4eca4d0db8ad9097145fe88d/index.html",
+    projects: "../8e0dd3728a7d48948636ed29d333201f/index.html",
+    project_detail: "../210e518de97c486baf759e7184ce6f33/index.html",
+    calendar: "../0437479aabf24e91bad42ca0df2c9357/index.html",
+    more: "../9d3e9fc4197d42a8944559d48bcc1df5/index.html",
+    quick_add: "../a2147b05e09d4e399d27454c53a0027f/index.html",
+    create_task: "../3ea6aedea4ba4d61a73e0396d0880c9a/index.html",
+    task_detail: "../776dd91403e844328fc975ef55dbf7f2/index.html",
+    edit_task: "../829f022845134412af430bca2cf0892c/index.html",
+    focus: "../0e512825c08e41269968d074f65ba140/index.html",
+    focus_complete: "../18d93c12fd194482a81ebb13b51840c1/index.html",
+    focus_settings: "../06b65edb65f84df89dd1c52c68a577b8/index.html",
+    focus_history: "../e6472801f7234fc0bee73dd1f90728d0/index.html",
+    insights: "../f92716fd3ff647bebfc3e81dbf196171/index.html",
+    labels: "../7b01ae3d197140a296ab1e2126210ec9/index.html",
+    label_edit: "../f838111e16b24dd092f15b517d3c2674/index.html",
+    label_detail: "../cef9dbdd3b384887beb639d0878813cd/index.html",
+    search: "../f24703d70dc8429f9462403ce8655247/index.html",
+    search_results: "../667b1a84fa404802a3616e3e2f9d8f7f/index.html",
+    search_filters: "../d5e70b8920734fb6bc265b7ba8c9b65e/index.html",
+    notifications_center: "../244fdf58d030415d9a4ae0321855aa8d/index.html",
+    notifications_clear: "../8270817fc4c84f8686506565b180d6fc/index.html",
+    settings: "../2714d97754fe4a898cce002470bdb973/index.html",
+    profile: "../df06b24984294158a2ff92776321e246/index.html",
+    appearance: "../a60cd98edea14305b90c67f8951b1314/index.html",
+    notifications_settings: "../7e8323c47f464b11a33d88c7e6c1b9ff/index.html",
+    productivity_settings: "../157e0cb55b1641789b2bef1daa2e98c6/index.html",
+    data_privacy: "../b0e01ef39721467382b62ed2659e2b63/index.html",
+    about: "../39b5e74e0d0b4c0992213f19fd95ea49/index.html",
+    ob_welcome: "../a1e14c1ef5884841a816786053c2c71c/index.html",
+    ob_slide1: "../06d7fff3f7494ff79bbe37345d674c11/index.html",
+    ob_slide2: "../fc0f476da8c44c0db7b6209663364cbc/index.html",
+    ob_slide3: "../75645f0dc7404428bfad866581c27a87/index.html",
+    ob_prefs: "../47b7338ec6014d0aa543659bcb37b00d/index.html",
+    ob_notif: "../2e146fb5b13448d58252c0612b60d745/index.html",
+    ob_complete: "../22fad9d377934ac7afba23d7a1818864/index.html"
+  };
+
+  const go = (url) => { if (url) window.location.href = url; };
+  const cur = window.location.pathname;
+
+  // 1. Wire bottom navigation items
+  document.querySelectorAll("nav a, nav button").forEach(el => {
+    const lbl = (el.getAttribute("aria-label") || el.textContent || "").toLowerCase();
+    let target = null;
+    if (lbl.includes("home")) target = R.home;
+    else if (lbl.includes("today")) target = R.today;
+    else if (lbl.includes("project")) target = R.projects;
+    else if (lbl.includes("calendar")) target = R.calendar;
+    else if (lbl.includes("more")) target = R.more;
+    if (target) {
+      if (el.tagName === "A") el.setAttribute("href", target);
+      else el.addEventListener("click", () => go(target));
+    }
+  });
+
+  // 2. Wire top header icons (Search, Account, Notifications, Settings, Back)
+  document.querySelectorAll("header button, header a").forEach(el => {
+    const lbl = (el.getAttribute("aria-label") || "").toLowerCase();
+    const icon = (el.querySelector(".material-symbols-outlined")?.textContent || "").trim();
+    if (lbl.includes("search") || icon === "search") {
+      el.addEventListener("click", () => go(R.search));
+    } else if (lbl.includes("account") || lbl.includes("profile") || icon === "account_circle") {
+      el.addEventListener("click", () => go(R.profile));
+    } else if (lbl.includes("notification") || icon === "notifications") {
+      el.addEventListener("click", () => go(R.notifications_center));
+    } else if (lbl.includes("setting") || icon === "settings") {
+      el.addEventListener("click", () => go(cur.includes("0e512825") ? R.focus_settings : R.settings));
+    } else if (lbl.includes("back") || icon === "arrow_back" || icon === "close") {
+      el.addEventListener("click", () => {
+        if (window.history.length > 1) window.history.back();
+        else go(R.home);
+      });
+    }
+  });
+
+  // 3. Wire common text-based navigation triggers
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("a, button, [role=button]");
+    if (!el || el.closest("nav") || el.closest("header")) return;
+    if (e.target.closest("input[type=checkbox]") || el.getAttribute("role") === "switch") return;
+
+    const txt = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+    const lbl = (el.getAttribute("aria-label") || "").toLowerCase();
+    const icon = (el.querySelector(".material-symbols-outlined")?.textContent || "").trim();
+
+    if (txt.includes("open task")) return go(R.task_detail);
+    if (txt.includes("view all") && cur.includes("a0250100")) return go(R.projects);
+    if (txt === "+ add" || lbl.includes("add task") || lbl.includes("quick add") || icon === "add") return go(R.quick_add);
+    if (txt.includes("full editor") || txt.includes("more options")) return go(R.create_task);
+    if (txt.includes("edit task")) return go(R.edit_task);
+    if (txt.includes("start focus") || txt.includes("focus session")) return go(R.focus);
+    if (txt.includes("finish & return") || txt.includes("go to home") || txt.includes("back to home")) return go(R.home);
+    if (txt.includes("start another focus") || txt.includes("start 5m break")) return go(R.focus);
+    if (txt.includes("focus history") || icon === "history") return go(R.focus_history);
+    if (txt.includes("clear all")) return go(R.notifications_clear);
+
+    // More / Settings / Onboarding routing
+    if (cur.includes("9d3e9fc4")) { // More
+      if (txt.includes("inbox")) return go(R.inbox);
+      if (txt.includes("upcoming")) return go(R.upcoming);
+      if (txt.includes("focus") || txt.includes("pomodoro")) return go(R.focus);
+      if (txt.includes("insight") || txt.includes("analytic")) return go(R.insights);
+      if (txt.includes("label") || txt.includes("categor")) return go(R.labels);
+      if (txt.includes("notification")) return go(R.notifications_center);
+      if (txt.includes("setting")) return go(R.settings);
+    }
+    if (cur.includes("2714d977")) { // Settings
+      if (txt.includes("alex morgan") || txt.includes("profile")) return go(R.profile);
+      if (txt.includes("appearance")) return go(R.appearance);
+      if (txt.includes("notification")) return go(R.notifications_settings);
+      if (txt.includes("productivity") || txt.includes("default") || txt.includes("calendar & focus")) return go(R.productivity_settings);
+      if (txt.includes("data") || txt.includes("backup") || txt.includes("export") || txt.includes("app lock")) return go(R.data_privacy);
+      if (txt.includes("about") || txt.includes("version") || txt.includes("license") || txt.includes("support")) return go(R.about);
+    }
+    // Onboarding chain
+    if (cur.includes("a1e14c1e") && (txt.includes("get started") || txt.includes("continue") || txt.includes("next"))) return go(R.ob_slide1);
+    if (cur.includes("06d7fff3") && (txt.includes("continue") || txt.includes("next"))) return go(R.ob_slide2);
+    if (cur.includes("fc0f476d") && (txt.includes("continue") || txt.includes("next"))) return go(R.ob_slide3);
+    if (cur.includes("75645f0d") && (txt.includes("continue") || txt.includes("next"))) return go(R.ob_prefs);
+    if (cur.includes("47b7338e") && (txt.includes("continue") || txt.includes("next") || txt.includes("skip"))) return go(R.ob_notif);
+    if (cur.includes("2e146fb5") && (txt.includes("enable") || txt.includes("continue") || txt.includes("skip") || txt.includes("not now"))) return go(R.ob_complete);
+    if (cur.includes("22fad9d3") && (txt.includes("start") || txt.includes("open") || txt.includes("home") || txt.includes("finish"))) return go(R.home);
+  });
+})();
+</script>
+</body></html>
